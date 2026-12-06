@@ -4,7 +4,7 @@
 
 Drop in every syllabus for the term (PDF, DOCX or pasted text). Crunch Radar pulls out the graded deadlines, stacks the courses on one week-by-week load chart weighted by grade share, flags the weeks where deadlines pile up, suggests when to start the big items, and exports one `.ics` calendar file. Everything runs in the browser; files never leave the device.
 
-Live app: https://crunch-radar.vercel.app · Demo video: https://youtu.be/IXrdrKqWxUE
+Live app: https://crunch-radar.vercel.app · Demo video: https://youtu.be/ZzTTtyFRM4o
 
 ![Load chart of a four-course sample semester with three crunch weeks flagged](docs/screenshot-heatmap.png)
 
@@ -44,7 +44,7 @@ Each instructor sees only their own course, so nobody sees the week where three 
 - Week level: every 4-course schedule from the two real terms in the set (71 schedules, 1,207 weeks). Crunch weeks from extracted items vs. from the labels, with the same weight rules for every version (155 true crunch weeks): true crunch weeks found 59% (v4), 75% (v5), 85% (v6); flagged weeks that are real 60%, 62%, 83%; weeks judged the same 90%, 91%, 96%. This check used held-out documents.
 - Crunch rule sensitivity: a crunch week is at least 2× the term's average weekly load and at least 15 points (our assumption). On the hand-labelled fall term weeks 10 and 16 are flagged; halving the default weights adds week 4, and 1.5× leaves only week 16.
 - Results: `eval/results/`. Re-run with `bun run eval:dev`, `bun run eval:holdout`, `bun run eval:crunch` and `bun scripts/effort.ts eval/results/v6.1-holdout.json` (v6 rows in the tables report `v6.1-*.json`) after downloading the PDFs listed in `eval/sources.md` to `eval/raw/sNN.pdf` and extracting text to `eval/txt/sNN.txt` with `scripts/pdf2txt.mjs`.
-- Unit tests: `bun run test` (18 tests: ICS folding and escaping, week resolution, clock-time ranges, policy filtering, multi-day exam windows, several items on one line, weight spreading and de-duplication, late-penalty text, crunch thresholds, start-date shifting, the sample semester).
+- Unit tests: `bun run test` (19 tests, including a round trip of the exported sample calendar through Mozilla's ical.js parser; ICS folding and escaping, week resolution, clock-time ranges, policy filtering, multi-day exam windows, several items on one line, weight spreading and de-duplication, late-penalty text, crunch thresholds, start-date shifting, the sample semester).
 
 ## Run locally
 
@@ -63,6 +63,7 @@ bun run build    # static build in dist/
 | [PDF.js](https://github.com/mozilla/pdf.js) (pdfjs-dist 6.5) | PDF text extraction in the browser | Apache-2.0 |
 | [mammoth](https://github.com/mwilliamson/mammoth.js) 1.13 | DOCX text extraction | BSD-2-Clause |
 | [Vite](https://vitejs.dev) 8, [TypeScript](https://www.typescriptlang.org) 7, [Vitest](https://vitest.dev) 5 | build and tests | MIT / Apache-2.0 / MIT |
+| [ical.js](https://github.com/kewisch/ical.js) 2.2 | test only: parses the exported calendar | MPL-2.0 |
 
 The four syllabi in the sample semester are fictional and were written for this project. Development used AI coding assistants (Anthropic Claude via a coding agent) for code, test and documentation drafting; the extraction rules, labels and measurements were checked against the source documents.
 

@@ -1,5 +1,6 @@
+import ICAL from 'ical.js';
 import { describe, expect, it } from 'vitest';
-import { buildIcs, foldLine } from '../src/ics';
+import { buildIcs, eventsFromItems, foldLine } from '../src/ics';
 import { extractItems } from '../src/extract/items';
 import { applyWeights } from '../src/extract/weights';
 import { computeLoad, startByDates } from '../src/load';
@@ -132,6 +133,25 @@ describe('sample semester', () => {
     const courses = SAMPLE_SYLLABI.map((s) => course(s.name, applyWeights(s.text, extractItems(s.text, s.name, t))));
     expect(courses.map((c) => c.items.length)).toEqual([9, 8, 7, 6]);
     expect(computeLoad(courses, t).weeks.some((w) => w.crunch)).toBe(true);
+  });
+
+  it('exports a calendar that Mozilla ical.js reads back event by event', () => {
+    const t = { start: SAMPLE_TERM_START, weeks: 16 };
+    const courses = SAMPLE_SYLLABI.map((s, k) => course(`c${k}`, applyWeights(s.text, extractItems(s.text, `c${k}`, t)).map((it) => ({ ...it, course: s.name }))));
+    const L = computeLoad(courses, t);
+    const starts = startByDates(L, t);
+    const items = courses.flatMap((c) => c.items);
+    const events = eventsFromItems(items, starts);
+    const cal = new ICAL.Component(ICAL.parse(buildIcs(events)));
+    const vevents = cal.getAllSubcomponents('vevent').map((v) => new ICAL.Event(v));
+    expect(vevents).toHaveLength(items.length + starts.size);
+    expect(new Set(vevents.map((e) => e.uid)).size).toBe(vevents.length);
+    for (const e of vevents) {
+      expect(e.startDate.isDate).toBe(true);
+      expect(e.endDate.compare(e.startDate)).toBe(1);
+    }
+    const titles = vevents.map((e) => e.summary);
+    expect(titles).toContain('ECON 101 Principles of Microeconomics: Final exam due');
   });
   function course(name: string, items: GradedItem[]): Course {
     return { id: name, name, items, enabled: true };

@@ -292,7 +292,7 @@ function render() {
     <section class="step" aria-labelledby="s5">
       <h2 id="s5"><span>5</span> Take it with you</h2>
       <button class="primary" id="ics">Download calendar (.ics)</button>
-      <span class="muted small">${allItems.filter((i) => i.due).length} due dates and ${starts.length} start reminders as all-day events. Works with Google Calendar, Apple Calendar and Outlook.</span>
+      <span class="muted small">${allItems.filter((i) => i.due).length} due dates and ${starts.length} start reminders as all-day events in standard iCalendar format (checked with Mozilla's ical.js parser), for Google Calendar, Apple Calendar or Outlook.</span>
     </section>` : ''}
 
     <section class="step about" id="how" aria-labelledby="s6">

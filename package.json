@@ -13,6 +13,7 @@
     "eval:crunch": "bun scripts/crunch-eval.ts eval/txt"
   },
   "devDependencies": {
+    "ical.js": "^2.2.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

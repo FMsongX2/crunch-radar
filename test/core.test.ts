@@ -63,6 +63,12 @@ describe('extractItems', () => {
     expect(got.map((g) => g.title).sort()).toEqual(['HW 3', 'HW 4']);
   });
 
+  it('reads "Exam1" with the number attached and ignores "Exam1 Prep" rows', () => {
+    const text = 'Week | Activities | Due Date\nWeek 5 | Exam1 Prep | HW4 Due by 2/12\nWeek 6 | Exam1 | Monday, February 15';
+    const got = extractItems(text, 'X', term).map((g) => `${g.due} ${g.kind} ${g.title}`);
+    expect(got).toEqual(['2027-02-12 assignment HW4', '2027-02-15 exam Exam1']);
+  });
+
   it('counts an exam described as a two-day window once', () => {
     const text = 'Final Exam (Apr 27) | Final Exam\nOnline exam: a single session between 9AM April 27, 2027 and\n9AM April 28, 2027. Take the exam any time in this window.';
     const got = extractItems(text, 'X', term).filter((g) => g.kind === 'exam');

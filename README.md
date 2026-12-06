@@ -4,7 +4,7 @@
 
 Drop in every syllabus for the term (PDF, DOCX or pasted text). Crunch Radar pulls out the graded deadlines, stacks the courses on one week-by-week load chart weighted by grade share, flags the weeks where deadlines pile up, suggests when to start the big items, and exports one `.ics` calendar file. Everything runs in the browser; files never leave the device.
 
-Live app: https://crunch-radar.vercel.app · Demo video: https://youtu.be/iZe3GOwG0C4
+Live app: https://crunch-radar.vercel.app · Demo video: https://youtu.be/jO82SYef0EE
 
 ![Load chart of a four-course sample semester with three crunch weeks flagged](docs/screenshot-heatmap.png)
 
@@ -37,14 +37,15 @@ Each instructor sees only their own course, so nobody sees the week where three 
 | v4 | posted-vs-due, coverage notes, dated mention beats guessed duplicate | 0.70 | 0.59 |
 | v5* | ignore relative phrases ("1 hour and 20 minutes", "now") | 0.73 | 0.61* |
 | v6* | one count per exam described as a multi-day window; several named items on one line; no weights from late-penalty text or repeated breakdowns; duplicate homework rows merged by chapter number | 0.78 | 0.61* |
+| v7* | "Exam1" with the number attached; "Exam1 Prep" is not the exam (found on a held-out syllabus) | 0.78 | 0.62* |
 
-\*v5 came from testing the chart on real course combinations after the held-out run, and v6 from a code review, so their held-out numbers are post hoc.
+\*v5 came from testing the chart on real course combinations after the held-out run, v6 from a code review and v7 from recording the demo on a held-out syllabus, so their held-out numbers are post hoc.
 
-- Effort proxy (not a timed study): by hand, the 131 held-out items are 131 calendar entries. With v6, 80 are already right, 29 need a date fix, 22 must be added and 24 deleted: 75 edits (43% fewer; v1: 111 edits). `eval/results/effort.json`, `scripts/effort.ts`.
-- Week level: every 4-course schedule from the two real terms in the set (71 schedules, 1,207 weeks). Crunch weeks from extracted items vs. from the labels, with the same weight rules for every version (155 true crunch weeks): true crunch weeks found 59% (v4), 75% (v5), 85% (v6); flagged weeks that are real 61%, 62%, 83%; weeks judged the same 90%, 91%, 96%. This check used held-out documents.
+- Effort proxy (not a timed study): by hand, the 131 held-out items are 131 calendar entries. With v7, 82 are already right, 29 need a date fix, 20 must be added and 22 deleted: 71 edits (46% fewer; v1: 111 edits; v4, the last blind version: 83 edits). `eval/results/effort.json`, `scripts/effort.ts`.
+- Week level: every 4-course schedule from the two real terms in the set (71 schedules, 1,207 weeks). Crunch weeks from extracted items vs. from the labels, with the same weight rules for every version (155 true crunch weeks): true crunch weeks found 59% (v4), 75% (v5), 85% (v6), 85% (v7); flagged weeks that are real 61%, 62%, 83%, 85%; weeks judged the same 90%, 91%, 96%, 96%. This check used held-out documents.
 - Crunch rule sensitivity: a crunch week is at least 2× the term's average weekly load and at least 15 points (our assumption). On the hand-labelled fall term weeks 10 and 16 are flagged; halving the default weights adds week 4, and 1.5× leaves only week 16.
-- Results: `eval/results/`. Re-run with `bun run eval:dev`, `bun run eval:holdout`, `bun run eval:crunch` and `bun scripts/effort.ts eval/results/v6.1-holdout.json` (v6 rows in the tables report `v6.1-*.json`) after downloading the PDFs listed in `eval/sources.md` to `eval/raw/sNN.pdf` and extracting text to `eval/txt/sNN.txt` with `scripts/pdf2txt.mjs`.
-- Unit tests: `bun run test` (19 tests, including a round trip of the exported sample calendar through Mozilla's ical.js parser; ICS folding and escaping, week resolution, clock-time ranges, policy filtering, multi-day exam windows, several items on one line, weight spreading and de-duplication, late-penalty text, crunch thresholds, start-date shifting, the sample semester).
+- Results: `eval/results/`. Re-run with `bun run eval:dev`, `bun run eval:holdout`, `bun run eval:crunch` and `bun scripts/effort.ts eval/results/v7-holdout.json` (v6 rows in the tables report `v6.1-*.json`) after downloading the PDFs listed in `eval/sources.md` to `eval/raw/sNN.pdf` and extracting text to `eval/txt/sNN.txt` with `scripts/pdf2txt.mjs`.
+- Unit tests: `bun run test` (20 tests, including a round trip of the exported sample calendar through Mozilla's ical.js parser; ICS folding and escaping, week resolution, clock-time ranges, policy filtering, multi-day exam windows, several items on one line, weight spreading and de-duplication, late-penalty text, crunch thresholds, start-date shifting, the sample semester).
 
 ## Run locally
 

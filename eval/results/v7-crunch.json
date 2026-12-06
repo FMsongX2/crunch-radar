@@ -1,0 +1,1257 @@
+{
+ "summary": {
+  "combinations": 71,
+  "weeks_compared": 1207,
+  "week_agreement": 0.961,
+  "crunch_precision": 0.846,
+  "crunch_recall": 0.852,
+  "gold_crunch_weeks": 155,
+  "sensitivity_all_courses": {
+   "defaults x0.5": {
+    "Fall 2025": "4,10,16",
+    "Spring 2026": "-"
+   },
+   "defaults x1.0": {
+    "Fall 2025": "10,16",
+    "Spring 2026": "-"
+   },
+   "defaults x1.5": {
+    "Fall 2025": "16",
+    "Spring 2026": "-"
+   }
+  }
+ },
+ "report": [
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s04",
+    "s05"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s04",
+    "s06"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s04",
+    "s07"
+   ],
+   "gold": [
+    4,
+    7,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s04",
+    "s14"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s04",
+    "s15"
+   ],
+   "gold": [
+    4,
+    7,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s05",
+    "s06"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s05",
+    "s07"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s05",
+    "s14"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s05",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s06",
+    "s07"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s06",
+    "s14"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s06",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s03",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s05",
+    "s06"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s05",
+    "s07"
+   ],
+   "gold": [
+    4,
+    7,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    7,
+    10
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s05",
+    "s14"
+   ],
+   "gold": [
+    10,
+    16
+   ],
+   "extracted": [
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s05",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s06",
+    "s07"
+   ],
+   "gold": [
+    4,
+    7,
+    10
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s06",
+    "s14"
+   ],
+   "gold": [
+    10,
+    16
+   ],
+   "extracted": [
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s06",
+    "s15"
+   ],
+   "gold": [
+    4,
+    7,
+    10
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    4,
+    7,
+    10,
+    16
+   ],
+   "extracted": [
+    7,
+    10
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    4,
+    7,
+    10
+   ],
+   "extracted": [
+    4,
+    7,
+    10
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s04",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    4,
+    7,
+    10,
+    16
+   ],
+   "extracted": [
+    7,
+    10
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s05",
+    "s06",
+    "s14"
+   ],
+   "gold": [
+    10,
+    16
+   ],
+   "extracted": [
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s05",
+    "s06",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s05",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s05",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s05",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s06",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    10,
+    16
+   ],
+   "extracted": [
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s06",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s06",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s02",
+    "s07",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    4,
+    10,
+    16
+   ],
+   "extracted": [
+    4,
+    7,
+    10,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s05",
+    "s06"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s05",
+    "s07"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s05",
+    "s14"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s05",
+    "s15"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s06",
+    "s07"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s06",
+    "s14"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s06",
+    "s15"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s04",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s05",
+    "s06",
+    "s14"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s05",
+    "s06",
+    "s15"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s05",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    6,
+    16
+   ],
+   "extracted": [
+    6,
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s05",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s05",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    6,
+    16
+   ],
+   "extracted": [
+    6,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s06",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s06",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s06",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s03",
+    "s07",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "gold": [
+    7
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s05",
+    "s06",
+    "s14"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s05",
+    "s06",
+    "s15"
+   ],
+   "gold": [],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s05",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s05",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    7
+   ],
+   "extracted": [
+    7
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s05",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s06",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    7
+   ],
+   "extracted": [
+    7
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s06",
+    "s07",
+    "s15"
+   ],
+   "gold": [
+    7
+   ],
+   "extracted": [
+    7
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s06",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    7,
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s04",
+    "s07",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    7,
+    10
+   ],
+   "extracted": [
+    7
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s05",
+    "s06",
+    "s07",
+    "s14"
+   ],
+   "gold": [
+    6,
+    16
+   ],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s05",
+    "s06",
+    "s07",
+    "s15"
+   ],
+   "gold": [],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s05",
+    "s06",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s05",
+    "s07",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    6,
+    16
+   ],
+   "extracted": [
+    6,
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "s06",
+    "s07",
+    "s14",
+    "s15"
+   ],
+   "gold": [
+    16
+   ],
+   "extracted": [
+    7,
+    16
+   ]
+  },
+  {
+   "term": "Spring 2026",
+   "courses": [
+    "s09",
+    "s10",
+    "s11",
+    "s12"
+   ],
+   "gold": [],
+   "extracted": [
+    8
+   ]
+  }
+ ]
+}

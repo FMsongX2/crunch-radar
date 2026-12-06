@@ -2,8 +2,9 @@ import * as chrono from 'chrono-node';
 import { DEFAULT_WEIGHT, type GradedItem, type ItemKind, type Term } from '../model';
 
 const KIND_PATTERNS: [ItemKind, RegExp][] = [
-  ['exam', /\b(final exam|final cumulative exam|midterm|mid-term|exam|test)\b/i],
-  ['quiz', /\bquiz(zes)?\b/i],
+  // v7: a number glued to the word ("Exam1", "Quiz2") still names the item.
+  ['exam', /\b(final exam|final cumulative exam|midterm|mid-term|exam|test)(?:\d{1,2})?\b/i],
+  ['quiz', /\bquiz(zes|\d{1,2})?\b/i],
   ['project', /\b(project|paper|essay|presentation|proposal|report)\b/i],
   ['assignment', /\b(homework|hw\s?\d*|assignment|problem set|lab|discussion|pa\d+)\b/i],
 ];
@@ -181,12 +182,18 @@ export function extractItems(text: string, course: string, term: Term): GradedIt
 
     // One item per named mention ("Assignment 3, Quiz 1"), otherwise one per line.
     // "HW 3 posted" announces an item; only its due mention counts. Ranges like "HW 1-4" are coverage notes.
+    // v7: "Exam1 Prep" / "Review for Exam 2" name an exam that happens later, not on this row's date.
     const mentions = [...line.matchAll(NAMED_ITEM)];
+    const isPrep = (m: RegExpMatchArray) =>
+      /^\s*(prep|preparation|review)\b/i.test(line.slice(m.index! + m[0].length)) ||
+      /\b(review for|study for|prep(?:are)? for)\s*$/i.test(line.slice(0, m.index!));
     const named = mentions
-      .filter((m) => !/^\s*(posted|assigned|released|available)\b/i.test(line.slice(m.index! + m[0].length)) && !/^\s*[-–]\s*\d/.test(line.slice(m.index! + m[0].length)))
+      .filter((m) => !/^\s*(posted|assigned|released|available)\b/i.test(line.slice(m.index! + m[0].length)) && !/^\s*[-–]\s*\d/.test(line.slice(m.index! + m[0].length)) && !isPrep(m))
       .map((m) => m[0]);
     if (mentions.length > 0 && named.length === 0) return;
-    const titles = named.length > 1 ? named : [cleanTitle(line, named[0])];
+    // With the prep mention removed, the row title is the remaining item ("HW4 Due by 9/22" → "HW4").
+    const prepOnly = mentions.some(isPrep);
+    const titles = named.length > 1 || (prepOnly && named.length === 1) ? named : [cleanTitle(line, named[0])];
     for (const title of titles) {
       const k = classify(title) ?? kind;
       items.push({

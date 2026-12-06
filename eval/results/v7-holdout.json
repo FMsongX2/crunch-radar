@@ -1,0 +1,117 @@
+{
+ "summary": {
+  "set": "holdout",
+  "docs": 6,
+  "gold": 131,
+  "predicted": 133,
+  "recall_exact": 0.626,
+  "precision_exact": 0.617,
+  "f1_exact": 0.621,
+  "recall_within3days": 0.847
+ },
+ "rows": [
+  {
+   "id": "s02",
+   "gold": 6,
+   "pred": 6,
+   "exact": 6,
+   "within3days": 0,
+   "missed": [],
+   "extra": []
+  },
+  {
+   "id": "s05",
+   "gold": 12,
+   "pred": 12,
+   "exact": 12,
+   "within3days": 0,
+   "missed": [],
+   "extra": []
+  },
+  {
+   "id": "s06",
+   "gold": 41,
+   "pred": 40,
+   "exact": 29,
+   "within3days": 3,
+   "missed": [
+    "2025-09-10 Energy Transitions lab",
+    "2025-09-17 Air Quality Story Map lab",
+    "2025-09-24 Exploring Plate Boundaries lab",
+    "2025-10-01 Hurricanes as Heat Engines lab",
+    "2025-10-08 World Population lab",
+    "2025-10-29 Ecoregions of Texas lab",
+    "2025-11-05 Tropical Deforestation lab",
+    "2025-11-12 GMO lab",
+    "2025-12-04 Switch Energy Documentary lab"
+   ],
+   "extra": [
+    "2025-08-29 assignment Week 1 | No laboratory assignment week",
+    "2025-10-23 assignment Extra credit discussion Hurricane | Xcred discussion due",
+    "2025-11-25 quiz Week 14 | Thanksgiving Holiday week | Quiz due 11/25",
+    "2025-11-25 assignment 11/24 to 11/28 | No new assignments (assignments | Discussion due",
+    "2025-11-26 quiz Week 13 | Read chapter 14 and View | Quiz due 11/26",
+    "2025-12-09 assignment Extra credit discussion is available | Test 2 due 12/9",
+    "2025-12-09 assignment (optional) | Xcred discussion",
+    "2025-12-09 assignment 12/8 to 12/12 | Submit extra credit discussion | Xcred discussion"
+   ]
+  },
+  {
+   "id": "s10",
+   "gold": 19,
+   "pred": 20,
+   "exact": 0,
+   "within3days": 19,
+   "missed": [],
+   "extra": [
+    "2026-01-16 assignment Lecture 1: | MATLAB, variables, functions, fprintf, Assignment 1"
+   ]
+  },
+  {
+   "id": "s14",
+   "gold": 22,
+   "pred": 30,
+   "exact": 17,
+   "within3days": 1,
+   "missed": [
+    "2025-08-28 Proof of SONA Registration",
+    "2025-09-11 Getting to Know You Discussion",
+    "2025-12-08 Research participation hours",
+    "2025-12-11 Final Exam"
+   ],
+   "extra": [
+    "2025-08-22 quiz Objectives, Assignments, REVEL Chapter Quizzes,",
+    "2025-08-28 quiz *Quiz on Syllabus(P) due (8/28) by 11:59 p.m.*",
+    "2025-09-23 quiz 6 | 9/23 | [REVEL Chapter 5 Quiz & Video Quiz: Operant Conditioning:",
+    "2025-09-30 quiz 7 | 9/30 | [REVEL Chapter 6 Quiz & Video Quiz: Memory: Reasons for",
+    "2025-10-03 project **Essay on Ethical Concerns in Psychological",
+    "2025-10-07 quiz 8 | 10/7 | [REVEL Chapter 7 Quiz & Video Quiz: Confirmation Bias,",
+    "2025-11-04 quiz 12 | 11/4 | [REVEL Chapter 11 Quiz & Video Quiz: Psychology and",
+    "2025-11-11 assignment Week Dat e | Topics, Readings, Assignment s, Deadlines",
+    "2025-11-18 quiz 14 | 11/18 [REVEL Chapter 12 Quiz & Video Quiz: Social Psychology:",
+    "2025-11-25 quiz 15 | 11/25 [REVEL Chapter Quiz for Chapter 14 due Sunday,",
+    "2025-12-02 quiz 16 | 12/2 | [REVEL Chapter Quiz for Chapter 15 due Sunday,",
+    "2025-12-05 exam Exam"
+   ]
+  },
+  {
+   "id": "s15",
+   "gold": 31,
+   "pred": 25,
+   "exact": 18,
+   "within3days": 6,
+   "missed": [
+    "2025-08-31 Chapter 1 SmartBook Quiz",
+    "2025-09-07 Chapter 2 SmartBook Quiz",
+    "2025-10-12 Chapter 6 SmartBook Quiz",
+    "2025-11-02 Chapter 10 SmartBook Quiz",
+    "2025-11-16 Chapter 12 and 13 SmartBook Quiz",
+    "2025-11-30 Chapter 14 SmartBook Quiz",
+    "2025-12-07 Chapter 15 SmartBook Quiz"
+   ],
+   "extra": [
+    "2025-11-10 exam October 6-17 | Midterm grading period"
+   ]
+  }
+ ]
+}

@@ -16,7 +16,7 @@ const WEEKDAY_RE = /\b(sun|mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?)(?:da
 const WEEK_HEADER = /^\s*(?:week|wk)\.?\s*(\d{1,2})\b/i;
 const TABLE_WEEK_ROW = /^\s*(\d{1,2})\s*\|/;
 /** Policy prose that mentions items but never schedules one. */
-const POLICY = /\b(lowest|dropped|drop the|late|penalt|make-?up|extension|within \d+|if you|you will lose|will be graded|scores? will|grade will|accommodat|missed?)\b/i;
+export const POLICY = /\b(lowest|dropped|drop the|late|penalt|make-?up|extension|within \d+|if you|you will lose|will be graded|scores? will|grade will|accommodat|missed?)\b/i;
 
 function classify(line: string): ItemKind | null {
   for (const [kind, re] of KIND_PATTERNS) if (re.test(line)) return kind;
@@ -206,7 +206,8 @@ export function extractItems(text: string, course: string, term: Term): GradedIt
   const itemNo = (it: GradedItem) =>
     `${it.title} ${it.source}`.match(/\b(?:chapter|ch\.?|quiz|hw|homework|assignment|exam|midterm|test|lab|discussion|project|pa|ra)\s?(\d{1,2}|[ivx]{1,4})\b/i)?.[1]?.toLowerCase()
     ?? (/\bfinal\b/i.test(it.title) ? 'final' : null);
-  const firstNo = (it: GradedItem) => it.source.match(/\d{1,2}/)?.[0];
+  // Leading row number ("16 | Term Project Presentations"); two mentions on different rows with the same leading number are one row.
+  const firstNo = (it: GradedItem) => it.source.match(/^\s*(\d{1,2})\b/)?.[1];
   const kept = items.filter((it) => {
     if (it.confidence >= 0.9) return true;
     const no = itemNo(it);
@@ -217,7 +218,9 @@ export function extractItems(text: string, course: string, term: Term): GradedIt
   const merged = kept.filter((it) => {
     const key = `${it.due}|${it.kind}|${firstNo(it)}`;
     if (firstNo(it) === undefined) return true;
-    if (sameRow.has(key)) return false;
+    const prev = sameRow.get(key);
+    // Several named items on one line ("HW 3 and HW 4 due Jan 22") are separate items.
+    if (prev && prev.source !== it.source) return false;
     sameRow.set(key, it);
     return true;
   });
@@ -225,8 +228,27 @@ export function extractItems(text: string, course: string, term: Term): GradedIt
   for (const it of merged) {
     const named = `${it.title} ${it.source}`.match(/\b(?:chapter|ch\.?|quiz|hw|homework|assignment|exam|midterm|test|lab|discussion|project|pa|ra)\s?(\d{1,2}|[ivx]{1,4})\b/i);
     const num = named?.[1]?.toLowerCase() ?? it.title.toLowerCase();
-    const key = `${it.due}|${it.kind}|${num}`;
+    // Several named items on one line keep their own number from the title, not the first number in the line.
+    const ownNo = it.title.match(/\b(?:quiz|hw|homework|assignment|exam|midterm|test|lab|discussion|project|pa|ra)\s?(\d{1,2}|[ivx]{1,4})\b/i)?.[1]?.toLowerCase();
+    const key = `${it.due}|${it.kind}|${ownNo ?? num}`;
     if (!seen.has(key)) seen.set(key, it);
   }
-  return [...seen.values()];
+  // v6: one exam is often described several times ("Final Exam (12/17)", "a single session between
+  // December 17 and December 18"). Keep one final exam per course, and one exam per item number within
+  // three days, preferring the most confident mention.
+  const kept2: GradedItem[] = [];
+  for (const it of [...seen.values()].sort((a, b) => b.confidence - a.confidence)) {
+    if (it.kind !== 'exam') { kept2.push(it); continue; }
+    const isFinal = /\bfinal\b/i.test(`${it.title} ${it.source}`);
+    const no = `${it.title} ${it.source}`.match(/\b(?:exam|midterm|test)\s?(\d{1,2}|[ivx]{1,4})\b/i)?.[1]?.toLowerCase() ?? null;
+    const dup = kept2.some((o) => o.kind === 'exam' && (
+      (isFinal && /\bfinal\b/i.test(`${o.title} ${o.source}`)) ||
+      (!isFinal && no !== null && no === o.title.match(/\b(?:exam|midterm|test)\s?(\d{1,2}|[ivx]{1,4})\b/i)?.[1]?.toLowerCase() &&
+        Math.abs(Date.parse(o.due!) - Date.parse(it.due!)) <= 3 * 86400000) ||
+      // An unnamed "exam … session between Dec 17 and Dec 18" next to a named exam is the same sitting.
+      (Math.abs(Date.parse(o.due!) - Date.parse(it.due!)) <= 86400000 &&
+        (no === null || o.title.match(/\b(?:exam|midterm|test)\s?(\d{1,2}|[ivx]{1,4})\b/i) === null))));
+    if (!dup) kept2.push(it);
+  }
+  return kept2.sort((a, b) => (a.due! < b.due! ? -1 : a.due! > b.due! ? 1 : 0));
 }

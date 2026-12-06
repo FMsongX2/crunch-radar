@@ -1,6 +1,6 @@
 // Evaluation runner: extracts graded items from labelled syllabi and reports
 // precision, recall and date accuracy. Usage:
-//   node --experimental-strip-types scripts/eval.ts <txtDir> <dev|holdout|all> [outFile]
+//   bun scripts/eval.ts <txtDir> <dev|holdout|all> [outFile]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { extractItems } from '../src/extract/items.ts';
 import type { GradedItem } from '../src/model.ts';
@@ -11,6 +11,7 @@ interface Label { id: string; course: string; term_start: string; items: LabelIt
 const [txtDir, set, outFile] = process.argv.slice(2);
 const split = JSON.parse(readFileSync('eval/split.json', 'utf8')) as Record<string, string[]>;
 const ids = set === 'all' ? [...split.dev, ...split.holdout] : split[set];
+if (!ids) throw new Error(`Unknown set "${set}": use dev, holdout or all`);
 
 function words(s: string): Set<string> {
   return new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 1 && !['due', 'the', 'and', 'by', 'pm', 'am'].includes(w)));

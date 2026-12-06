@@ -6,12 +6,14 @@ import { computeLoad, startByDates, CRUNCH_FACTOR, CRUNCH_MIN, type LoadSummary 
 import { buildIcs, eventsFromItems } from './ics';
 import { DEFAULT_WEIGHT, type Course, type GradedItem, type ItemKind, type Term } from './model';
 import { SAMPLE_SYLLABI, SAMPLE_TERM_START } from './samples';
-import { METRICS, COMPARISON, CRUNCH_CHECK } from './about';
+import { METRICS, COMPARISON, CRUNCH_CHECK, EFFORT } from './about';
 
 interface State {
   term: Term;
   courses: (Course & { text: string })[];
   selectedWeek: number | null;
+  /** Course ids whose review table is expanded; kept across re-renders. */
+  open: string[];
 }
 
 const STORE = 'crunch-radar-v1';
@@ -20,17 +22,32 @@ const KINDS: ItemKind[] = ['exam', 'project', 'assignment', 'quiz', 'other'];
 const state: State = loadState();
 
 function loadState(): State {
+  const fresh: State = { term: { start: SAMPLE_TERM_START, weeks: 16 }, courses: [], selectedWeek: null, open: [] };
   try {
     const raw = localStorage.getItem(STORE);
-    if (raw) return JSON.parse(raw) as State;
+    if (!raw) return fresh;
+    const s = JSON.parse(raw) as Partial<State>;
+    if (typeof s.term?.start !== 'string' || !Array.isArray(s.courses) || s.courses.some((c) => typeof c.text !== 'string' || !Array.isArray(c.items))) return fresh;
+    return { ...fresh, ...s, open: Array.isArray(s.open) ? s.open : [] };
   } catch {
     // Corrupt or blocked storage: start fresh.
+    return fresh;
   }
-  return { term: { start: SAMPLE_TERM_START, weeks: 16 }, courses: [], selectedWeek: null };
 }
 
 function save() {
-  localStorage.setItem(STORE, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORE, JSON.stringify(state));
+  } catch {
+    notice = 'Your browser blocked local storage, so this term will not be kept after you close the tab.';
+  }
+}
+
+/** Week 1 always starts on a Monday; any other date snaps back to the Monday of its week. */
+function mondayOf(iso: string): string {
+  const d = new Date(iso + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -47,7 +64,7 @@ function guessCourseName(text: string, fallback: string): string {
     if (NOT_COURSE.test(line)) continue;
     // "ECON 3743", "Math 1060", "BG 250-80": a 2-5 letter subject, then a 3-4 digit number.
     const m = line.match(/\b([A-Z][A-Za-z]{1,4})[\s-]?(\d{3,4}[A-Z]?)\b/);
-    if (m && !/^(AM|PM|ET|PT|CT|MT|Fall|Spring|Summer|Winter|Room)$/i.test(m[1])) return `${m[1].toUpperCase()} ${m[2]}`;
+    if (m && !/^(AM|PM|ET|PT|CT|MT|Fall|Spring|Summer|Winter|Room|Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)$/i.test(m[1]) && !/^(19|20)\d\d$/.test(m[2])) return `${m[1].toUpperCase()} ${m[2]}`;
   }
   return fallback.replace(/\.[a-z0-9]+$/i, '').slice(0, 30);
 }
@@ -60,14 +77,24 @@ function outsideTerm(c: Course): number {
   return dated.filter((it) => it.due! < state.term.start || it.due! >= end).length / dated.length;
 }
 
-function addCourse(name: string, text: string) {
-  const id = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  const items = applyWeights(text, extractItems(text, name, state.term));
-  state.courses.push({ id, name, text, items, enabled: true });
+/** Extract with the unique course id as the item-id prefix, then label items with the display name. */
+function extractFor(id: string, name: string, text: string): GradedItem[] {
+  return applyWeights(text, extractItems(text, id, state.term)).map((it) => ({ ...it, course: name }));
 }
 
+function addCourse(name: string, text: string) {
+  const id = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  state.courses.push({ id, name, text, items: extractFor(id, name, text), enabled: true });
+}
+
+/**
+ * Re-extract after the term changes. Rows the user edited or added by hand (confidence 1) are kept as they are;
+ * everything else is extracted again for the new term.
+ */
 function reextract(c: State['courses'][number]) {
-  c.items = applyWeights(c.text, extractItems(c.text, c.name, state.term));
+  const manual = c.items.filter((it) => it.confidence === 1);
+  const manualSources = new Set(manual.map((it) => it.source));
+  c.items = [...manual, ...extractFor(c.id, c.name, c.text).filter((it) => !manualSources.has(it.source))];
 }
 
 async function readFile(file: File): Promise<string> {
@@ -80,8 +107,11 @@ async function readFile(file: File): Promise<string> {
     return pdfToText(pdfjs as unknown as PdfJsLike, new Uint8Array(buf));
   }
   if (/\.docx$/i.test(file.name)) return docxToText(buf);
+  if (!/\.(txt|md|text)$/i.test(file.name) && !file.type.startsWith('text/')) throw new Error('only PDF, DOCX and plain text files are supported');
   return new TextDecoder().decode(buf);
 }
+
+const MAX_FILE_MB = 20;
 
 let notice = '';
 
@@ -91,6 +121,10 @@ async function handleFiles(files: FileList | File[]) {
   render();
   const problems: string[] = [];
   for (const f of list) {
+    if (f.size > MAX_FILE_MB * 1024 * 1024) {
+      problems.push(`${f.name}: larger than ${MAX_FILE_MB} MB, skipped.`);
+      continue;
+    }
     try {
       const text = await readFile(f);
       if (text.replace(/\s/g, '').length < 40) {
@@ -112,6 +146,7 @@ function loadSample() {
   state.courses = [];
   for (const s of SAMPLE_SYLLABI) addCourse(s.name.split(' ').slice(0, 2).join(' '), s.text);
   state.selectedWeek = null;
+  state.open = [];
   notice = '';
   save();
   render();
@@ -129,7 +164,7 @@ function heat(v: number, max: number): string {
 
 function renderHeatmap(L: LoadSummary): string {
   const enabled = state.courses.filter((c) => c.enabled);
-  const cellMax = Math.max(1, ...L.weeks.flatMap((w) => Object.values(w.byCourse)));
+  const cellMax = Math.max(1, ...L.weeks.flatMap((w) => [...w.byCourse.values()]));
   const totalMax = Math.max(1, ...L.weeks.map((w) => w.total));
   const head = L.weeks
     .map((w) => `<th scope="col" class="${w.crunch ? 'crunch' : ''}"><button class="wk" data-week="${w.week}" aria-pressed="${state.selectedWeek === w.week}">W${w.week}<small>${fmt(w.start)}</small></button></th>`)
@@ -137,7 +172,7 @@ function renderHeatmap(L: LoadSummary): string {
   const rows = enabled
     .map((c) => `<tr><th scope="row">${esc(c.name)}</th>${L.weeks
       .map((w) => {
-        const v = w.byCourse[c.name] ?? 0;
+        const v = w.byCourse.get(c.id) ?? 0;
         return `<td class="${w.crunch ? 'crunch' : ''}" style="background:${heat(v, cellMax)}" title="${esc(c.name)} · week ${w.week}: ${v.toFixed(1)}% of course grade due">${v ? Math.round(v) : ''}</td>`;
       })
       .join('')}</tr>`)
@@ -164,29 +199,37 @@ function renderWeekDetail(L: LoadSummary, startBy: Map<string, string>): string 
 }
 
 function renderCourse(c: State['courses'][number]): string {
+  const conf = { hi: 'high', mid: 'medium', lo: 'low' } as const;
   const rows = c.items
     .map((it, i) => `<tr class="${confClass(it)}">
-      <td><span class="dot" title="Extraction confidence ${Math.round(it.confidence * 100)}%. Source line: ${esc(it.source)}"></span></td>
+      <td><details class="src"><summary><span class="dot" aria-hidden="true"></span><span class="sr-only">Confidence ${conf[confClass(it) as keyof typeof conf]}, show source line</span></summary><span class="srcline">${esc(it.source)}</span></details></td>
       <td><input aria-label="Title" data-c="${c.id}" data-i="${i}" data-f="title" value="${esc(it.title)}"></td>
-      <td><select aria-label="Kind" data-c="${c.id}" data-i="${i}" data-f="kind">${KINDS.map((k) => `<option ${k === it.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></td>
-      <td><input aria-label="Due date" type="date" data-c="${c.id}" data-i="${i}" data-f="due" value="${it.due ?? ''}"></td>
-      <td><input aria-label="Weight percent" type="number" min="0" max="100" step="0.5" data-c="${c.id}" data-i="${i}" data-f="weight" value="${it.weight}">${it.weightAssumed ? '<abbr title="Assumed default weight">*</abbr>' : ''}</td>
-      <td><button class="icon" aria-label="Remove item" data-del="${c.id}" data-i="${i}">×</button></td></tr>`)
+      <td><select aria-label="Kind of ${esc(it.title)}" data-c="${c.id}" data-i="${i}" data-f="kind">${KINDS.map((k) => `<option ${k === it.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></td>
+      <td><input aria-label="Due date of ${esc(it.title)}" type="date" data-c="${c.id}" data-i="${i}" data-f="due" value="${it.due ?? ''}"></td>
+      <td><input aria-label="Weight percent of ${esc(it.title)}" type="number" min="0" max="100" step="0.5" data-c="${c.id}" data-i="${i}" data-f="weight" value="${it.weight}">${it.weightAssumed ? '<abbr title="Assumed default weight">*</abbr>' : ''}</td>
+      <td><button class="icon" aria-label="Remove ${esc(it.title)}" data-del="${c.id}" data-i="${i}">×</button></td></tr>`)
     .join('');
-  return `<details class="course" ${c.items.length === 0 ? 'open' : ''}>
-    <summary><label class="toggle" title="Include in the load view"><input type="checkbox" data-toggle="${c.id}" ${c.enabled ? 'checked' : ''}> </label>
+  const isOpen = c.items.length === 0 || state.open.includes(c.id);
+  const outside = outsideTerm(c) >= 0.5;
+  return `<div class="course">
+    <div class="chead">
+      <input type="checkbox" data-toggle="${c.id}" ${c.enabled ? 'checked' : ''} aria-label="Include ${esc(c.name)} in the load chart">
       <input class="cname" aria-label="Course name" data-rename="${c.id}" value="${esc(c.name)}">
-      <span class="muted">${c.items.length} item${c.items.length === 1 ? '' : 's'} found${outsideTerm(c) >= 0.5 ? ' · <span class="warn">dates outside term</span>' : ''}</span>
-      <button class="link" data-remove="${c.id}">remove course</button></summary>
+      <span class="muted">${c.items.length} item${c.items.length === 1 ? '' : 's'} found${outside ? ' · <span class="warn">dates outside term</span>' : ''}</span>
+      <button class="link" data-remove="${c.id}" aria-label="Remove course ${esc(c.name)}">remove course</button>
+    </div>
+    <details data-open="${c.id}" ${isOpen ? 'open' : ''}><summary>Review ${c.items.length} item${c.items.length === 1 ? '' : 's'}</summary>
     ${c.items.length === 0 ? '<p class="warn">No dated graded items found. Check the term start date, or add items by hand below.</p>' : ''}
-    ${outsideTerm(c) >= 0.5 ? `<p class="warn" role="alert">Most dates in this syllabus fall outside the term you set (week 1 = ${fmt(state.term.start)}, ${new Date(state.term.start + 'T12:00:00').getFullYear()}). Check "Monday of week 1" above.</p>` : ''}
-    <table class="items"><thead><tr><th></th><th>Item</th><th>Kind</th><th>Due</th><th>Weight %</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    ${outside ? `<p class="warn">Most dates in this syllabus fall outside the term you set (week 1 = ${fmt(state.term.start)}, ${new Date(state.term.start + 'T12:00:00').getFullYear()}). Check "Monday of week 1" above.</p>` : ''}
+    <table class="items"><thead><tr><th><span class="sr-only">Confidence and source</span></th><th>Item</th><th>Kind</th><th>Due</th><th>Weight %</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody>${rows}</tbody></table>
     <button class="small" data-add="${c.id}">+ Add item</button>
-  </details>`;
+    </details>
+  </div>`;
 }
 
 function render() {
   const app = document.querySelector<HTMLDivElement>('#app')!;
+  const focused = focusKey(document.activeElement);
   const L = computeLoad(state.courses, state.term);
   const startBy = startByDates(L, state.term);
   const allItems = state.courses.filter((c) => c.enabled).flatMap((c) => c.items);
@@ -217,25 +260,25 @@ function render() {
 
     <section class="step" aria-labelledby="s2">
       <h2 id="s2"><span>2</span> Add your syllabi</h2>
-      <label class="drop" id="drop">
-        <input type="file" id="files" multiple accept=".pdf,.docx,.txt,.md,text/plain,application/pdf">
-        <strong>Drop PDF, DOCX or text files here</strong> or click to choose. Add one per course.
-      </label>
+      <div class="drop" id="drop">
+        <input type="file" id="files" class="sr-only" multiple accept=".pdf,.docx,.txt,.md,text/plain,application/pdf" aria-label="Choose syllabus files">
+        <strong>Drop PDF, DOCX or text files here</strong> or <button type="button" class="pick" id="pick">choose files</button>. Add one per course.
+      </div>
       <details class="paste"><summary>Or paste syllabus text</summary>
-        <input id="pname" placeholder="Course name, e.g. BIO 101">
-        <textarea id="ptext" rows="6" placeholder="Paste the schedule or the whole syllabus"></textarea>
+        <label>Course name <input id="pname" placeholder="e.g. BIO 101"></label>
+        <label>Syllabus text <textarea id="ptext" rows="6" placeholder="Paste the schedule or the whole syllabus"></textarea></label>
         <button id="padd">Add course</button>
       </details>
-      ${notice ? `<p class="notice" role="status">${esc(notice)}</p>` : ''}
+      ${notice ? `<p class="notice">${esc(notice)}</p>` : ''}
       ${state.courses.length ? `<div class="courses">${state.courses.map(renderCourse).join('')}</div>
-        <p class="muted small">Check each table before you trust the chart. Dot colour is extraction confidence; hover it to see the source line. <abbr>*</abbr> marks a weight the syllabus did not state (${assumed} item${assumed === 1 ? '' : 's'}); defaults are exam ${DEFAULT_WEIGHT.exam}%, project ${DEFAULT_WEIGHT.project}%, assignment ${DEFAULT_WEIGHT.assignment}%, quiz ${DEFAULT_WEIGHT.quiz}%.</p>` : ''}
+        <p class="muted small">Check each table before you trust the chart. Dot colour is extraction confidence (green high, amber medium, red low); open a dot to see the source line. <abbr>*</abbr> marks a weight the syllabus did not state (${assumed} item${assumed === 1 ? '' : 's'}); defaults are exam ${DEFAULT_WEIGHT.exam}%, project ${DEFAULT_WEIGHT.project}%, assignment ${DEFAULT_WEIGHT.assignment}%, quiz ${DEFAULT_WEIGHT.quiz}%.</p>` : ''}
     </section>
 
     ${state.courses.length ? `
     <section class="step" aria-labelledby="s3">
       <h2 id="s3"><span>3</span> Your semester at a glance</h2>
       <p class="summary">${crunch.length ? `<strong>${crunch.length} crunch week${crunch.length > 1 ? 's' : ''}:</strong> ${crunch.map((w) => `week ${w.week} (${fmt(w.start)})`).join(', ')}.` : 'No crunch weeks with these courses.'}
-        <span class="muted">Numbers are the percent of each course grade due that week. A crunch week carries at least ${CRUNCH_FACTOR}× the average week (${L.average.toFixed(1)}) and at least ${CRUNCH_MIN} points. Untick a course to see how the term changes without it.</span></p>
+        <span class="muted">Numbers are the percent of each course grade due that week. A crunch week, by our rule, carries at least ${CRUNCH_FACTOR}× the average week (${L.average.toFixed(1)}) and at least ${CRUNCH_MIN} points. Untick a course to see how the term changes without it.</span></p>
       ${renderHeatmap(L)}
       ${renderWeekDetail(L, startBy)}
     </section>
@@ -254,15 +297,16 @@ function render() {
 
     <section class="step about" id="how" aria-labelledby="s6">
       <h2 id="s6">How accurate is it?</h2>
-      <p>We labelled every dated graded item in 14 real syllabi from different universities (245 items), split them before tuning into 8 development and 6 held-out documents, and measured each version. Held-out documents were run once, after the extractor was frozen.</p>
+      <p>We labelled every dated graded item in 14 real syllabi from different universities (245 items). Before writing any rules we set aside 6 of them as a held-out set; only the other 8 were used to find failures and tune. The held-out set was first run after v4 was frozen, and v1 to v3 were run on it in the same step for comparison.</p>
       <table class="metrics"><thead><tr><th>Version</th><th>What changed</th><th>Dev F1</th><th>Held-out F1</th><th>Held-out recall within 3 days</th></tr></thead>
       <tbody>${METRICS.map((m) => `<tr><td>${m.v}</td><td>${m.change}</td><td>${m.dev}</td><td>${m.held}</td><td>${m.near}</td></tr>`).join('')}</tbody></table>
-      <p class="muted small">F1 counts an item as correct only when the exact due date matches. That is why every extracted item stays editable: the review table is part of the design, not an afterthought. *v5 was found and fixed after the held-out run, so its held-out number is no longer a blind test.</p>
+      <p class="muted small">F1 counts an item as correct only when the exact due date matches. That is why every extracted item stays editable: the review table is part of the design, not an afterthought. *v5 and v6 were made after the held-out run, so their held-out numbers are not a blind test.</p>
+      <p><strong>Typing saved:</strong> by hand, the ${EFFORT.byHand} held-out items are ${EFFORT.byHand} calendar entries. With Crunch Radar, ${EFFORT.ready} are already right, ${EFFORT.fix} need a date fix, ${EFFORT.add} must be added and ${EFFORT.del} deleted: ${EFFORT.withTool} edits, ${EFFORT.saved}% fewer (v1 needed ${EFFORT.v1WithTool}). <span class="muted small">(An edit count, not a timed study.)</span></p>
       <h3>Does it find the right crunch weeks?</h3>
       <p>Item-level misses matter less if the chart still points at the right weeks. We built every 4-course schedule from the two real terms in the set (${CRUNCH_CHECK.combos} schedules, ${CRUNCH_CHECK.weeks} weeks) and compared the crunch weeks from extracted items with the crunch weeks from the hand labels (${CRUNCH_CHECK.goldWeeks} true crunch weeks).</p>
       <table class="metrics"><thead><tr><th>Version</th><th>Weeks judged the same</th><th>True crunch weeks found</th><th>Flagged weeks that are real</th></tr></thead>
       <tbody>${CRUNCH_CHECK.rows.map((r) => `<tr><td>${r.v}</td><td>${r.agreement}</td><td>${r.recall}</td><td>${r.precision}</td></tr>`).join('')}</tbody></table>
-      <p class="muted small">Known gap: a final exam described as an "exam window from Dec 17 to Dec 18" is counted more than once, which flags an extra finals week. Uncheck or delete the duplicate row in the review table.</p>
+      <p class="muted small">All three rows use the same weight rules. v6 merged a final exam that one syllabus describes three times ("Final Exam (12/17)", "a session between December 17 and December 18"), which removed a false finals-week crunch. *v5 and v6 were built after the held-out run.</p>
       <h3>How it differs from syllabus-to-calendar converters</h3>
       <table class="compare"><thead><tr><th></th>${COMPARISON.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
       <tbody>${COMPARISON.rows.map((r) => `<tr><th scope="row">${r.label}</th>${r.cells.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
@@ -272,6 +316,7 @@ function render() {
   <footer><span>Crunch Radar · built for the Silicon Valley Buildathon 2026</span><a href="https://github.com/FMsongX2/crunch-radar">Source code</a></footer>`;
 
   bind();
+  if (focused) document.querySelector<HTMLElement>(focused)?.focus();
 }
 
 function bind() {
@@ -280,7 +325,8 @@ function bind() {
   $<HTMLInputElement>('#term')?.addEventListener('change', (e) => {
     const v = (e.target as HTMLInputElement).value;
     if (!v) return;
-    state.term.start = v;
+    state.term.start = mondayOf(v);
+    if (state.term.start !== v) notice = `Week 1 now starts on Monday ${fmt(state.term.start)}.`;
     state.courses.forEach(reextract);
     save();
     render();
@@ -291,9 +337,10 @@ function bind() {
     render();
   });
   const drop = $('#drop')!;
-  $<HTMLInputElement>('#files')?.addEventListener('change', (e) => {
-    const f = (e.target as HTMLInputElement).files;
-    if (f?.length) void handleFiles(f);
+  const files = $<HTMLInputElement>('#files')!;
+  $('#pick')?.addEventListener('click', () => files.click());
+  files.addEventListener('change', () => {
+    if (files.files?.length) void handleFiles(files.files);
   });
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
@@ -317,8 +364,10 @@ function bind() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'crunch-radar.ics';
+    document.body.append(a);
     a.click();
-    URL.revokeObjectURL(a.href);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   document.querySelectorAll<HTMLButtonElement>('button.wk').forEach((b) => b.addEventListener('click', () => {
     const w = Number(b.dataset.week);
@@ -353,13 +402,14 @@ function bind() {
   document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((el) => el.addEventListener('click', () => {
     const c = course(el.dataset.add);
     if (!c) return;
-    c.items.push({ id: `${c.id}-m${Date.now()}`, course: c.name, title: 'New item', kind: 'assignment', due: state.term.start, weight: DEFAULT_WEIGHT.assignment, weightAssumed: false, confidence: 1, source: 'added by hand' });
+    c.items.push({ id: `${c.id}-m${Date.now()}`, course: c.name, title: 'New item', kind: 'assignment', due: state.term.start, weight: DEFAULT_WEIGHT.assignment, weightAssumed: false, confidence: 1, source: `added by hand ${Date.now()}` });
     save();
     render();
   }));
   document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-f]').forEach((el) => el.addEventListener('change', () => {
     const it = course(el.dataset.c)?.items[Number(el.dataset.i)];
     if (!it) return;
+    notice = '';
     const f = el.dataset.f;
     if (f === 'title') it.title = el.value;
     if (f === 'kind') it.kind = el.value as ItemKind;
@@ -369,6 +419,20 @@ function bind() {
     save();
     render();
   }));
+  document.querySelectorAll<HTMLDetailsElement>('details[data-open]').forEach((el) => el.addEventListener('toggle', () => {
+    const id = el.dataset.open!;
+    state.open = el.open ? [...new Set([...state.open, id])] : state.open.filter((x) => x !== id);
+    save();
+  }));
+}
+
+/** Re-render keeps the keyboard position: the control that had focus gets it back after the DOM is rebuilt. */
+function focusKey(el: Element | null): string | null {
+  if (!(el instanceof HTMLElement)) return null;
+  const d = el.dataset;
+  if (d.f) return `[data-c="${d.c}"][data-i="${d.i}"][data-f="${d.f}"]`;
+  for (const k of ['toggle', 'rename', 'add', 'week']) if (d[k]) return `[data-${k}="${d[k]}"]`;
+  return el.id ? `#${el.id}` : null;
 }
 
 render();

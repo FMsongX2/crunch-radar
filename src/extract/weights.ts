@@ -1,4 +1,5 @@
 import { DEFAULT_WEIGHT, type GradedItem, type ItemKind } from '../model';
+import { POLICY } from './items';
 
 interface WeightRule { label: string; pattern: RegExp; percent: number }
 
@@ -20,16 +21,27 @@ const CATEGORY: [RegExp, (it: GradedItem) => boolean][] = [
  */
 export function applyWeights(text: string, items: GradedItem[]): GradedItem[] {
   const rules: WeightRule[] = [];
-  for (const m of text.matchAll(/([A-Za-z][A-Za-z0-9 \-/]{2,40}?)\s*[|:]?\s*(\d{1,2}(?:\.\d)?)\s*%/g)) {
-    const label = m[1].trim();
-    const pct = Number(m[2]);
-    const cat = CATEGORY.find(([re]) => re.test(label));
-    if (cat && pct > 0 && pct <= 60) rules.push({ label: label.toLowerCase(), pattern: cat[0], percent: pct });
+  const seenRule = new Set<string>();
+  for (const line of text.split(/\r\n|\r|\n/)) {
+    // Policy prose ("loses 10% per day") is not a grading statement.
+    if (POLICY.test(line)) continue;
+    for (const m of line.matchAll(/([A-Za-z][A-Za-z0-9 \-/]{2,40}?)\s*[|:]?\s*(\d{1,2}(?:\.\d)?)\s*%(?!\s*(?:per|a|each|off|of the|penalty))/g)) {
+      const label = m[1].trim();
+      const pct = Number(m[2]);
+      const cat = CATEGORY.find(([re]) => re.test(label));
+      // A breakdown repeated in the overview and the grading section counts once.
+      const key = `${label.toLowerCase()}|${pct}`;
+      if (!cat || pct <= 0 || pct > 60 || seenRule.has(key)) continue;
+      seenRule.add(key);
+      rules.push({ label: label.toLowerCase(), pattern: cat[0], percent: pct });
+    }
   }
   const out = items.map((it) => ({ ...it }));
   const claimed = new Set<number>();
   const named = rules.filter((r) => {
-    const hits = out.map((it, i) => (it.title.toLowerCase().includes(r.label) && !claimed.has(i) ? i : -1)).filter((i) => i >= 0);
+    // A named statement must also agree with its category ("Final 30%" is the final exam, not the final project).
+    const covers = CATEGORY.find(([re]) => re === r.pattern)![1];
+    const hits = out.map((it, i) => (it.title.toLowerCase().includes(r.label) && covers(it) && !claimed.has(i) ? i : -1)).filter((i) => i >= 0);
     if (hits.length !== 1) return false;
     out[hits[0]].weight = r.percent;
     out[hits[0]].weightAssumed = false;

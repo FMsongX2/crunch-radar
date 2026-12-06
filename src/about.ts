@@ -1,7 +1,7 @@
 // Measured results shown on the "How accurate is it?" section. Source: app/eval/results/*.json
-// (bun scripts/eval.ts <txtDir> dev|holdout). Held-out numbers for every version were computed in one run
-// after v4 was frozen. v4 was re-measured after the display-title cleanup (titles feed the matcher's
-// tie-break); exact-date F1 was unchanged and within-3-days recall moved from 0.84 to 0.83.
+// (bun scripts/eval.ts <txtDir> dev|holdout, scripts/crunch-eval.ts, scripts/effort.ts).
+// The held-out set was first run after v4 was frozen; v1 to v3 were run on it in the same step from their
+// commits. v5 and v6 were made after that run, so their held-out numbers are post hoc.
 
 export const METRICS = [
   { v: 'v1', change: 'Dates only: any line naming an item plus a parseable date', dev: '0.31', held: '0.53', near: '0.63' },
@@ -9,18 +9,8 @@ export const METRICS = [
   { v: 'v3', change: 'Fixes from the dev failure review: grading tables ignored, "6:00 – 7:20 pm" no longer read as a date range, day-of-month cells, course weekday rules', dev: '0.65', held: '0.56', near: '0.84' },
   { v: 'v4', change: '"HW 3 posted" is not a deadline, "(covers HW 1-4)" ignored, a dated mention beats a week-guessed duplicate', dev: '0.70', held: '0.59', near: '0.83' },
   { v: 'v5*', change: 'Found while testing the chart on real courses: "1 hour and 20 minutes" and "now" were read as dates and piled exams into week 1. Relative phrases are now ignored', dev: '0.73', held: '0.61*', near: '0.83' },
+  { v: 'v6*', change: 'An exam described as a two-day window counts once; "HW 3 and HW 4 due" keeps both; late-penalty percentages and repeated grade breakdowns no longer change weights', dev: '0.75', held: '0.61*', near: '0.83' },
 ];
-
-/** Week-level check: crunch weeks computed from extracted items vs. from the hand labels. */
-export const CRUNCH_CHECK = {
-  combos: 71,
-  weeks: 1207,
-  goldWeeks: 164,
-  rows: [
-    { v: 'v4', agreement: '89%', recall: '72%', precision: '58%' },
-    { v: 'v5', agreement: '92%', recall: '88%', precision: '66%' },
-  ],
-};
 
 export const COMPARISON = {
   cols: ['Crunch Radar', 'Typical syllabus-to-calendar converter'],
@@ -33,3 +23,18 @@ export const COMPARISON = {
   ],
   note: 'Compared with the public landing pages of CourseLink, Classmaite, Calfeed, Doc2Calendar, Scholarly, UpAhead and Deadliner, read on 2026-12-06. We did not sign in to those products, so features behind a login may be missing from this table.',
 };
+
+/** Week-level check: crunch weeks computed from extracted items vs. from the hand labels (same weight rules for all versions). */
+export const CRUNCH_CHECK = {
+  combos: 71,
+  weeks: 1207,
+  goldWeeks: 155,
+  rows: [
+    { v: 'v4', agreement: '90%', recall: '59%', precision: '60%' },
+    { v: 'v5', agreement: '91%', recall: '75%', precision: '62%' },
+    { v: 'v6', agreement: '96%', recall: '84%', precision: '83%' },
+  ],
+};
+
+/** Edit-count proxy on the held-out set (scripts/effort.ts, eval/results/effort.json). */
+export const EFFORT = { byHand: 131, ready: 80, fix: 29, add: 22, del: 24, withTool: 75, saved: 43, v1WithTool: 111 };

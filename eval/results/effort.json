@@ -1,0 +1,62 @@
+[
+ {
+  "file": "eval/results/v1-holdout.json",
+  "set": "holdout",
+  "docs": 6,
+  "by_hand_entries": 131,
+  "ready_as_is": 70,
+  "date_fixes": 12,
+  "entries_to_add": 49,
+  "rows_to_delete": 50,
+  "edits_with_tool": 111,
+  "edits_saved_pct": 15.3
+ },
+ {
+  "file": "eval/results/v4-holdout.json",
+  "set": "holdout",
+  "docs": 6,
+  "by_hand_entries": 131,
+  "ready_as_is": 80,
+  "date_fixes": 29,
+  "entries_to_add": 22,
+  "rows_to_delete": 32,
+  "edits_with_tool": 83,
+  "edits_saved_pct": 36.6
+ },
+ {
+  "file": "eval/results/v5-holdout.json",
+  "set": "holdout",
+  "docs": 6,
+  "by_hand_entries": 131,
+  "ready_as_is": 80,
+  "date_fixes": 29,
+  "entries_to_add": 22,
+  "rows_to_delete": 24,
+  "edits_with_tool": 75,
+  "edits_saved_pct": 42.7
+ },
+ {
+  "file": "eval/results/v6-holdout.json",
+  "set": "holdout",
+  "docs": 6,
+  "by_hand_entries": 131,
+  "ready_as_is": 80,
+  "date_fixes": 29,
+  "entries_to_add": 22,
+  "rows_to_delete": 24,
+  "edits_with_tool": 75,
+  "edits_saved_pct": 42.7
+ },
+ {
+  "file": "eval/results/v6-dev.json",
+  "set": "dev",
+  "docs": 8,
+  "by_hand_entries": 114,
+  "ready_as_is": 94,
+  "date_fixes": 8,
+  "entries_to_add": 12,
+  "rows_to_delete": 35,
+  "edits_with_tool": 55,
+  "edits_saved_pct": 51.8
+ }
+]

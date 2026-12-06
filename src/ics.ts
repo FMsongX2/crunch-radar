@@ -5,7 +5,8 @@ function escapeText(s: string): string {
     .replace(/\\/g, '\\\\')
     .replace(/;/g, '\\;')
     .replace(/,/g, '\\,')
-    .replace(/\r?\n/g, '\\n');
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/[\x00-\x08\x0B-\x1F\x7F]/g, '');
 }
 
 /** Fold a content line to 75 octets as required by RFC 5545 section 3.1. */
@@ -59,7 +60,7 @@ export function eventsFromItems(items: GradedItem[], startBy: Map<string, string
         uid: `${it.id}-start@crunch-radar`,
         date: s,
         summary: `Start: ${it.course} ${it.title}`,
-        description: `Suggested start date to keep this item out of a crunch week. Due ${it.due}.`,
+        description: `Suggested start date for this item, moved earlier when it would fall in a crunch week. Due ${it.due}.`,
       });
     }
   }
@@ -73,6 +74,8 @@ export function buildIcs(events: IcsEvent[], now: Date = new Date()): string {
     'VERSION:2.0',
     'PRODID:-//Crunch Radar//EN',
     'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Crunch Radar',
   ];
   for (const e of events) {
     lines.push(
@@ -82,6 +85,7 @@ export function buildIcs(events: IcsEvent[], now: Date = new Date()): string {
       `DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`,
       `DTEND;VALUE=DATE:${nextDay(e.date).replace(/-/g, '')}`,
       `SUMMARY:${escapeText(e.summary)}`,
+      'TRANSP:TRANSPARENT',
     );
     if (e.description) lines.push(`DESCRIPTION:${escapeText(e.description)}`);
     lines.push('END:VEVENT');

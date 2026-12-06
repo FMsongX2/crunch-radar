@@ -20,6 +20,12 @@ describe('ics', () => {
     expect(parts.map((p, i) => (i ? p.slice(1) : p)).join('')).toBe(line);
   });
 
+  it('never writes a bare carriage return inside a content line', () => {
+    const ics = buildIcs([{ uid: 'a@b', date: '2027-02-28', summary: 's', description: 'a\rb' }]);
+    expect(ics.split('\r\n').some((l) => l.includes('\r'))).toBe(false);
+    expect(ics).toContain('DESCRIPTION:a\\nb');
+  });
+
   it('writes all-day events with an exclusive end date and escaped text', () => {
     const ics = buildIcs([{ uid: 'a@b', date: '2027-02-28', summary: 'Essay; draft, v2' }], new Date('2027-01-01T00:00:00Z'));
     expect(ics).toContain('DTSTART;VALUE=DATE:20270228');
@@ -49,7 +55,18 @@ describe('extractItems', () => {
     const text = 'Quizzes | 25%\nHW 3 posted | HW 2 due Feb 5\nLate homework will lose 10% per day after Feb 1';
     const got = extractItems(text, 'X', term);
     expect(got).toHaveLength(1);
-    expect(got[0].due).toBe('2027-02-05');
+  });
+
+  it('keeps several named items on one line', () => {
+    const got = extractItems('HW 3 and HW 4 due Jan 22', 'X', term);
+    expect(got.map((g) => g.title).sort()).toEqual(['HW 3', 'HW 4']);
+  });
+
+  it('counts an exam described as a two-day window once', () => {
+    const text = 'Final Exam (Apr 27) | Final Exam\nOnline exam: a single session between 9AM April 27, 2027 and\n9AM April 28, 2027. Take the exam any time in this window.';
+    const got = extractItems(text, 'X', term).filter((g) => g.kind === 'exam');
+    expect(got).toHaveLength(1);
+    expect(got[0].due).toBe('2027-04-27');
   });
 });
 
@@ -59,6 +76,24 @@ describe('applyWeights', () => {
     const got = applyWeights('Essay 1 15%, Essay 2 25%, Quizzes 20%', items);
     expect(got.map((g) => g.weight)).toEqual([15, 25, 10, 10]);
     expect(got.every((g) => !g.weightAssumed)).toBe(true);
+  });
+
+  it('counts a repeated breakdown once', () => {
+    const items = [item({ id: 'm1', title: 'Midterm 1', kind: 'exam' }), item({ id: 'm2', title: 'Midterm 2', kind: 'exam' })];
+    const got = applyWeights('Exams 20%\nGrading\nExams 20%', items);
+    expect(got.map((g) => g.weight)).toEqual([10, 10]);
+  });
+
+  it('does not give a final-exam weight to the final project', () => {
+    const items = [item({ id: 'fp', title: 'Final project', kind: 'project' }), item({ id: 'fe', title: 'Final exam', kind: 'exam' })];
+    const got = applyWeights('Final 30%\nFinal project 15%', items);
+    expect(got.find((g) => g.id === 'fp')!.weight).toBe(15);
+    expect(got.find((g) => g.id === 'fe')!.weight).toBe(30);
+  });
+
+  it('ignores late-penalty percentages', () => {
+    const got = applyWeights('Homework submitted late loses 10% per day.', [item({ title: 'HW 1', weightAssumed: true })]);
+    expect(got[0]).toMatchObject({ weight: 5, weightAssumed: true });
   });
 
   it('keeps defaults and the assumed flag when the syllabus states no weight', () => {

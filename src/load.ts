@@ -2,9 +2,10 @@ import type { Course, GradedItem, Term } from './model';
 
 export interface WeekLoad {
   week: number; // 1-based
-  start: string; // Monday, ISO date
+  start: string; // first day of the week (Monday when the term starts on a Monday), ISO date
   total: number; // sum of item weights (percent of a course grade) due this week, across enabled courses
-  byCourse: Record<string, number>;
+  /** Weight due this week, keyed by course id. */
+  byCourse: Map<string, number>;
   items: GradedItem[];
   crunch: boolean;
 }
@@ -36,7 +37,7 @@ export function computeLoad(courses: Course[], term: Term): LoadSummary {
     week: i + 1,
     start: addDays(term.start, i * 7),
     total: 0,
-    byCourse: {},
+    byCourse: new Map<string, number>(),
     items: [],
     crunch: false,
   }));
@@ -48,7 +49,7 @@ export function computeLoad(courses: Course[], term: Term): LoadSummary {
       if (w < 1 || w > term.weeks) continue;
       const wl = weeks[w - 1];
       wl.total += it.weight;
-      wl.byCourse[c.name] = (wl.byCourse[c.name] ?? 0) + it.weight;
+      wl.byCourse.set(c.id, (wl.byCourse.get(c.id) ?? 0) + it.weight);
       wl.items.push(it);
     }
   }
@@ -67,8 +68,8 @@ function leadDays(it: GradedItem): number {
 
 /**
  * Start-by dates for large items (projects and exams worth 10% or more). The start date is the due date
- * minus a lead time; when the item is due in a crunch week, the start moves back past any crunch weeks so
- * preparation happens in a lighter week.
+ * minus a lead time; if that start date falls in a crunch week, it moves back one week at a time until it
+ * leaves the crunch weeks (at most 4 weeks, and never before week 1) so preparation begins in a lighter week.
  */
 export function startByDates(summary: LoadSummary, term: Term): Map<string, string> {
   const out = new Map<string, string>();
@@ -78,10 +79,7 @@ export function startByDates(summary: LoadSummary, term: Term): Map<string, stri
       const lead = leadDays(it);
       if (lead === 0 || it.weight < 10 || !it.due) continue;
       let start = addDays(it.due, -lead);
-      if (crunchWeeks.has(w.week)) {
-        let guard = 0;
-        while (crunchWeeks.has(weekOf(term, start)) && guard++ < 4) start = addDays(start, -7);
-      }
+      for (let k = 0; k < 4 && crunchWeeks.has(weekOf(term, start)) && weekOf(term, start) > 1; k++) start = addDays(start, -7);
       out.set(it.id, start);
     }
   }

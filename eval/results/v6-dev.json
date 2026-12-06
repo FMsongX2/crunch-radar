@@ -1,0 +1,146 @@
+{
+ "summary": {
+  "set": "dev",
+  "docs": 8,
+  "gold": 114,
+  "predicted": 137,
+  "recall_exact": 0.825,
+  "precision_exact": 0.686,
+  "f1_exact": 0.749,
+  "recall_within3days": 0.895
+ },
+ "rows": [
+  {
+   "id": "s01",
+   "gold": 10,
+   "pred": 13,
+   "exact": 9,
+   "within3days": 0,
+   "missed": [
+    "2025-11-02 Presentation 1"
+   ],
+   "extra": [
+    "2025-10-27 project Oct 27- | Basal Animal Phyla and | Chapters 9-10 | Presentation 1",
+    "2025-10-31 assignment Assignment Type | Weight",
+    "2025-11-28 quiz Quizzes | 1-4",
+    "2025-11-28 exam Mid-Term Exam | 1-4"
+   ]
+  },
+  {
+   "id": "s03",
+   "gold": 21,
+   "pred": 22,
+   "exact": 17,
+   "within3days": 2,
+   "missed": [
+    "2025-08-22 Discussion 1",
+    "2025-12-11 Participation worksheets"
+   ],
+   "extra": [
+    "2025-09-12 exam Midterm 1 | HW 4 due",
+    "2025-10-17 exam Midterm 2 | HW 7 due",
+    "2025-11-14 exam Midterm 3 | HW 10 due"
+   ]
+  },
+  {
+   "id": "s04",
+   "gold": 8,
+   "pred": 20,
+   "exact": 6,
+   "within3days": 1,
+   "missed": [
+    "2025-12-12 Final Presentation"
+   ],
+   "extra": [
+    "2025-08-29 quiz 1 | Introduction | MYP | session Quiz/Worksheet",
+    "2025-09-02 assignment If the submission deadline is September 1 and you submit your assignment on Sept",
+    "2025-09-02 quiz 2 | Introduction to MapReduce | MYP | session Quiz/Worksheet",
+    "2025-09-12 quiz 3 | MapReduce Design Patterns | Quiz/Worksheet",
+    "2025-09-26 quiz 5 | MapReduce Design Patterns | Quiz/Worksheet",
+    "2025-10-03 quiz 6 | Web-Scale Link Analysis | Quiz/Worksheet",
+    "2025-10-12 exam Section 801/802: Online exam – a single 75-minute session between 4:00PM October",
+    "2025-10-24 quiz 9 | Recommendation systems | Quiz/Worksheet",
+    "2025-11-07 quiz 11 | Scalable Machine Learning (using Term | Project Quiz/Worksheet",
+    "2025-11-12 quiz 12 | Scalable Machine Learning (using | Quiz/Worksheet",
+    "2025-11-21 quiz 13 | Distributed File Systems | Quiz/Worksheet",
+    "2025-12-05 quiz 15 | NoSQL Databases | Final Term Project Quiz/Worksheet",
+    "2025-12-17 project 16 | Term Project Presentations | Final Presentation | Students Presentations"
+   ]
+  },
+  {
+   "id": "s07",
+   "gold": 14,
+   "pred": 12,
+   "exact": 11,
+   "within3days": 0,
+   "missed": [
+    "2025-09-12 Primary Source Analysis 1",
+    "2025-10-24 Primary Source Analysis 2",
+    "2025-12-05 Primary Source Analysis 3"
+   ],
+   "extra": [
+    "2025-09-01 quiz CLASS MONDAY | Cultures,” Reading Quiz | by 11:59 pm"
+   ]
+  },
+  {
+   "id": "s08",
+   "gold": 3,
+   "pred": 3,
+   "exact": 2,
+   "within3days": 0,
+   "missed": [
+    "2025-10-15 Midterm 1"
+   ],
+   "extra": [
+    "2025-12-08 exam Midterm | 10/15 | 13.8 | 12/08"
+   ]
+  },
+  {
+   "id": "s09",
+   "gold": 21,
+   "pred": 21,
+   "exact": 12,
+   "within3days": 5,
+   "missed": [
+    "2026-01-25 1.1 Student Introductions",
+    "2026-03-22 5.2 Critical Thinking",
+    "2026-04-05 7.2 Quiz AI, ML and Big Data",
+    "2026-05-08 Final Exam"
+   ],
+   "extra": [
+    "2026-02-27 project Planning | Project Planning",
+    "2026-03-06 exam Exam",
+    "2026-03-30 quiz Week 11: Mar. 30- Apr. Artificial Intelligence Watch Videos in 6.3 7.2 Quiz AI, ",
+    "2026-05-17 exam Week 17 May. 4-8 | FINAL EXAM | Complete Final Exam | Timed Exam: Online"
+   ]
+  },
+  {
+   "id": "s11",
+   "gold": 22,
+   "pred": 31,
+   "exact": 22,
+   "within3days": 0,
+   "missed": [],
+   "extra": [
+    "2026-01-30 assignment 13 | 2,3,4,5,9,12,15,17,20, | 1,5 | HW due January 30 before",
+    "2026-02-13 assignment 14 | 3,4,5,6,12,19,22 | HW due February 13 before",
+    "2026-02-27 assignment 15 | 2,3,4,11,12,15,17 | HW due February 27 before",
+    "2026-03-06 assignment 16 | 2,8,9,10,13 | HW due March 6 before 5:00",
+    "2026-03-13 assignment 17 | 3,4,5,7,8,11,16,19 | HW due March 13 before 5:00",
+    "2026-04-10 assignment 20 | 4,5,6,7,9,11,21,22, | 2 | HW Due April 10 before 5:00",
+    "2026-04-17 assignment 25 | 1,2,3,7,10,20,22,23 | HW due April 17 before 5:00",
+    "2026-05-01 assignment 22 | 3,6,9,12,16 | HW due May 1 before 5:00 pm",
+    "2026-05-08 assignment 23 | 1,2,3,7,10,20,22,23 | HW due May 8 before 5:00 pm"
+   ]
+  },
+  {
+   "id": "s12",
+   "gold": 15,
+   "pred": 15,
+   "exact": 15,
+   "within3days": 0,
+   "missed": [],
+   "extra": []
+  }
+ ]
+}

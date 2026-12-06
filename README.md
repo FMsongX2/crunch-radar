@@ -4,7 +4,7 @@
 
 Drop in every syllabus for the term (PDF, DOCX or pasted text). Crunch Radar pulls out the graded deadlines, stacks the courses on one week-by-week load chart weighted by grade share, flags the weeks where deadlines pile up, suggests when to start the big items, and exports one `.ics` calendar file. Everything runs in the browser; files never leave the device.
 
-Live app: https://crunch-radar.vercel.app · Demo video: https://youtu.be/7Pco2hX1e7Y
+Live app: https://crunch-radar.vercel.app · Demo video: https://youtu.be/50uQI6w-dKo
 
 ![Load chart of a four-course sample semester with three crunch weeks flagged](docs/screenshot-heatmap.png)
 
@@ -26,7 +26,7 @@ Each instructor sees only their own course, so nobody sees the week where three 
 ## How we tested it
 
 - 14 real syllabi from different universities, every dated graded item labelled by hand (245 items). Labels: `eval/labels/`. Source URLs: `eval/sources.md`. The PDFs themselves are not redistributed.
-- The set was split before tuning (`eval/split.json`, seeded shuffle): 8 development and 6 held-out documents. Held-out documents were run once, after v4 was frozen.
+- The split was fixed before any extraction rule was written (`eval/split.json`): a seeded shuffle of the first 12 documents gave 8 development and 4 held-out documents, and two more syllabi were added straight to the held-out set during planning (6 held-out). Only the development set was used for tuning. The held-out set was first run after v4 was frozen; v1 to v3 were run on it in the same step from their commits, for comparison only.
 - Item level (exact due date must match):
 
 | Version | Change | Dev F1 | Held-out F1 |
@@ -36,12 +36,15 @@ Each instructor sees only their own course, so nobody sees the week where three 
 | v3 | fixes from the dev failure review | 0.65 | 0.56 |
 | v4 | posted-vs-due, coverage notes, dated mention beats guessed duplicate | 0.70 | 0.59 |
 | v5* | ignore relative phrases ("1 hour and 20 minutes", "now") | 0.73 | 0.61* |
+| v6* | one count per exam described as a multi-day window; several named items on one line; no weights from late-penalty text or repeated breakdowns | 0.75 | 0.61* |
 
-\*v5 came from testing the chart on real course combinations after the held-out run, so its held-out number is post hoc.
+\*v5 came from testing the chart on real course combinations after the held-out run, and v6 from a code review, so their held-out numbers are post hoc.
 
-- Week level: every 4-course schedule from the two real terms in the set (71 schedules, 1,207 weeks). Crunch weeks from extracted items vs. from the labels: v4 found 72% of the true crunch weeks, v5 finds 88%; 92% of all weeks are judged the same.
-- Results: `eval/results/`. Re-run with `bun run eval:dev`, `bun run eval:holdout` and `bun run eval:crunch` after downloading the PDFs listed in `eval/sources.md` to `eval/raw/sNN.pdf` and extracting text to `eval/txt/sNN.txt` with `scripts/pdf2txt.mjs`.
-- Unit tests: `bun run test` (ICS folding and escaping, week resolution, clock-time ranges, policy filtering, weight spreading, crunch thresholds, start-date shifting, the sample semester).
+- Effort proxy (not a timed study): by hand, the 131 held-out items are 131 calendar entries. With v6, 80 are already right, 29 need a date fix, 22 must be added and 24 deleted: 75 edits (43% fewer; v1: 111 edits). `eval/results/effort.json`, `scripts/effort.ts`.
+- Week level: every 4-course schedule from the two real terms in the set (71 schedules, 1,207 weeks). Crunch weeks from extracted items vs. from the labels, with the same weight rules for every version (155 true crunch weeks): true crunch weeks found 59% (v4), 75% (v5), 84% (v6); flagged weeks that are real 60%, 62%, 83%; weeks judged the same 90%, 91%, 96%. This check used held-out documents.
+- Crunch rule sensitivity: a crunch week is at least 2× the term's average weekly load and at least 15 points (our assumption). On the hand-labelled fall term weeks 10 and 16 are flagged; halving the default weights adds week 4, and 1.5× leaves only week 16.
+- Results: `eval/results/`. Re-run with `bun run eval:dev`, `bun run eval:holdout`, `bun run eval:crunch` and `bun scripts/effort.ts eval/results/v6-holdout.json` after downloading the PDFs listed in `eval/sources.md` to `eval/raw/sNN.pdf` and extracting text to `eval/txt/sNN.txt` with `scripts/pdf2txt.mjs`.
+- Unit tests: `bun run test` (18 tests: ICS folding and escaping, week resolution, clock-time ranges, policy filtering, multi-day exam windows, several items on one line, weight spreading and de-duplication, late-penalty text, crunch thresholds, start-date shifting, the sample semester).
 
 ## Run locally
 
@@ -67,7 +70,7 @@ The four syllabi in the sample semester are fictional and were written for this 
 
 - Scanned PDFs without a text layer are not read; paste the text instead.
 - Week-relative dates need the correct "Monday of week 1".
-- An exam described as a multi-day window can be counted more than once; delete the duplicate row.
+- Dates guessed from week context (red or amber rows) can be a day or two off; check them in the review table.
 - Default weights are assumptions and are marked with `*`; edit them in the review table.
 
 ## License

@@ -4,7 +4,9 @@
 
 Drop in every syllabus for the term (PDF, DOCX or pasted text). Crunch Radar pulls out the graded deadlines, stacks the courses on one week-by-week load chart weighted by grade share, flags the weeks where deadlines pile up, suggests when to start the big items, and exports one `.ics` calendar file. Everything runs in the browser; files never leave the device.
 
-Live app: https://crunch-radar.vercel.app
+Live app: https://crunch-radar.vercel.app · Demo video: https://youtu.be/7Pco2hX1e7Y
+
+![Load chart of a four-course sample semester with three crunch weeks flagged](docs/screenshot-heatmap.png)
 
 Built for the [Silicon Valley Buildathon 2026](https://silicon-valley-buildathon.devpost.com/) (build period November 8 – December 15, 2026).
 

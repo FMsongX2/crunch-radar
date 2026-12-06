@@ -158,7 +158,7 @@ function renderWeekDetail(L: LoadSummary, startBy: Map<string, string>): string 
   return `<div class="detail"><p>${why}</p><ul>${items
     .map((it) => {
       const s = startBy.get(it.id);
-      return `<li><span class="date">${fmt(it.due!)}</span> <span class="course">${esc(it.course)}</span> ${esc(it.title)} <span class="w">${it.weight}%${it.weightAssumed ? '<abbr title="Weight not stated in the syllabus; default for this kind. Edit it in the review table.">*</abbr>' : ''}</span>${s ? ` <span class="start">start by ${fmt(s)}</span>` : ''}</li>`;
+      return `<li><span class="date">${fmt(it.due!)}</span> <span class="cn">${esc(it.course)}</span> ${esc(it.title)} <span class="w">${it.weight}%${it.weightAssumed ? '<abbr title="Weight not stated in the syllabus; default for this kind. Edit it in the review table.">*</abbr>' : ''}</span>${s ? ` <span class="start">start by ${fmt(s)}</span>` : ''}</li>`;
     })
     .join('')}</ul></div>`;
 }
@@ -242,7 +242,7 @@ function render() {
 
     <section class="step" aria-labelledby="s4">
       <h2 id="s4"><span>4</span> Start early</h2>
-      ${starts.length ? `<ol class="starts">${starts.map((it) => `<li><span class="date">${fmt(startBy.get(it.id)!)}</span> start <span class="course">${esc(it.course)}</span> ${esc(it.title)} <span class="muted">(due ${fmt(it.due!)}, ${it.weight}%)</span></li>`).join('')}</ol>
+      ${starts.length ? `<ol class="starts">${starts.map((it) => `<li><span class="date">${fmt(startBy.get(it.id)!)}</span> start <span class="cn">${esc(it.course)}</span> ${esc(it.title)} <span class="muted">(due ${fmt(it.due!)}, ${it.weight}%)</span></li>`).join('')}</ol>
         <p class="muted small">Exams and projects worth 10% or more get a start date 1 to 3 weeks before the due date. If the due date sits in a crunch week, the start moves back to a lighter week.</p>` : '<p class="muted">No exams or projects worth 10% or more yet.</p>'}
     </section>
 

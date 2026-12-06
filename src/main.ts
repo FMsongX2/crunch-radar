@@ -297,7 +297,7 @@ function render() {
 
     <section class="step about" id="how" aria-labelledby="s6">
       <h2 id="s6">How accurate is it?</h2>
-      <p>We labelled every dated graded item in 14 real syllabi from different universities (245 items). Before writing any rules we set aside 6 of them as a held-out set; only the other 8 were used to find failures and tune. The held-out set was first run after v4 was frozen, and v1 to v3 were run on it in the same step for comparison.</p>
+      <p>We labelled every dated graded item in 14 real syllabi from different universities (245 items). Before running any extractor we set aside 6 of them as a held-out set; only the other 8 were used to find failures and tune. The held-out set was first run after v4 was frozen, and v1 to v3 were run on it in the same step for comparison.</p>
       <table class="metrics"><thead><tr><th>Version</th><th>What changed</th><th>Dev F1</th><th>Held-out F1</th><th>Held-out recall within 3 days</th></tr></thead>
       <tbody>${METRICS.map((m) => `<tr><td>${m.v}</td><td>${m.change}</td><td>${m.dev}</td><td>${m.held}</td><td>${m.near}</td></tr>`).join('')}</tbody></table>
       <p class="muted small">F1 counts an item as correct only when the exact due date matches. That is why every extracted item stays editable: the review table is part of the design, not an afterthought. *v5 and v6 were made after the held-out run, so their held-out numbers are not a blind test.</p>

@@ -32,7 +32,7 @@ export const CRUNCH_CHECK = {
   weeks: 1207,
   goldWeeks: 155,
   rows: [
-    { v: 'v4', agreement: '90%', recall: '59%', precision: '60%' },
+    { v: 'v4', agreement: '90%', recall: '59%', precision: '61%' },
     { v: 'v5', agreement: '91%', recall: '75%', precision: '62%' },
     { v: 'v6', agreement: '96%', recall: '85%', precision: '83%' },
   ],

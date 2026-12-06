@@ -76,6 +76,9 @@ function cleanTitle(line: string, named?: string): string {
     .replace(/\s*(?:on|this)\s+(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?\b.*$/i, '')
     .replace(/[\s,:;·-]+$/, '')
     .trim();
+  // A bare kind word ("HW") from a table row gets the row's leading number ("13 | … | HW due …" → "HW 13").
+  const lead = line.match(/^\s*(\d{1,2})\s*\|/)?.[1];
+  if (t.length < 4 && lead && classify(t)) t = `${t} ${lead}`;
   if (t.length < 3) t = named ?? cell;
   return t.slice(0, 80);
 }

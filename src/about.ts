@@ -1,7 +1,9 @@
 // Measured results shown on the "How accurate is it?" section. Source: app/eval/results/*.json
 // (bun scripts/eval.ts <txtDir> dev|holdout, scripts/crunch-eval.ts, scripts/effort.ts).
 // The held-out set was first run after v4 was frozen; v1 to v3 were run on it in the same step from their
-// commits. v5 and v6 were made after that run, so their held-out numbers are post hoc.
+// commits. v5 and v6 were made after that run, so their held-out numbers are post hoc. The v6 row reports
+// eval/results/v6.1-*.json (title clean-up that merged duplicate homework rows in one development syllabus;
+// held-out and week-level results are identical to v6).
 
 export const METRICS = [
   { v: 'v1', change: 'Dates only: any line naming an item plus a parseable date', dev: '0.31', held: '0.53', near: '0.63' },
@@ -9,7 +11,7 @@ export const METRICS = [
   { v: 'v3', change: 'Fixes from the dev failure review: grading tables ignored, "6:00 – 7:20 pm" no longer read as a date range, day-of-month cells, course weekday rules', dev: '0.65', held: '0.56', near: '0.84' },
   { v: 'v4', change: '"HW 3 posted" is not a deadline, "(covers HW 1-4)" ignored, a dated mention beats a week-guessed duplicate', dev: '0.70', held: '0.59', near: '0.83' },
   { v: 'v5*', change: 'Found while testing the chart on real courses: "1 hour and 20 minutes" and "now" were read as dates and piled exams into week 1. Relative phrases are now ignored', dev: '0.73', held: '0.61*', near: '0.83' },
-  { v: 'v6*', change: 'An exam described as a two-day window counts once; "HW 3 and HW 4 due" keeps both; late-penalty percentages and repeated grade breakdowns no longer change weights', dev: '0.75', held: '0.61*', near: '0.83' },
+  { v: 'v6*', change: 'An exam described as a two-day window counts once; "HW 3 and HW 4 due" keeps both; late-penalty percentages and repeated grade breakdowns no longer change weights; a bare "HW" row title takes its chapter number, which merges duplicate homework rows', dev: '0.78', held: '0.61*', near: '0.83' },
 ];
 
 export const COMPARISON = {
@@ -32,7 +34,7 @@ export const CRUNCH_CHECK = {
   rows: [
     { v: 'v4', agreement: '90%', recall: '59%', precision: '60%' },
     { v: 'v5', agreement: '91%', recall: '75%', precision: '62%' },
-    { v: 'v6', agreement: '96%', recall: '84%', precision: '83%' },
+    { v: 'v6', agreement: '96%', recall: '85%', precision: '83%' },
   ],
 };
 

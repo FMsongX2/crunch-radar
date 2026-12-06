@@ -1,0 +1,73 @@
+# Crunch Radar
+
+**Each instructor plans one course. Crunch Radar shows you all of them at once, before week 1.**
+
+Drop in every syllabus for the term (PDF, DOCX or pasted text). Crunch Radar pulls out the graded deadlines, stacks the courses on one week-by-week load chart weighted by grade share, flags the weeks where deadlines pile up, suggests when to start the big items, and exports one `.ics` calendar file. Everything runs in the browser; files never leave the device.
+
+Live app: https://crunch-radar.vercel.app
+
+Built for the [Silicon Valley Buildathon 2026](https://silicon-valley-buildathon.devpost.com/) (build period November 8 – December 15, 2026).
+
+## Why
+
+Each instructor sees only their own course, so nobody sees the week where three midterms and a project land together until the student is already in it. Research on student workload describes this as "assessment congestion", with several exams or continuous assessments landing in one week because departments schedule independently ([IJSMS 2025](https://www.ijsmsjournal.org/2025/volume-8%20issue-5/ijsms-v8i5p129.pdf), citing Perez-Jorge et al. 2025). Syllabus-to-calendar converters exist, but they turn one syllabus into a list of events. They do not show how the courses add up.
+
+## How it works
+
+1. **Text**: PDF.js reads the text layer in the browser and keeps table columns apart (`src/extract/text.ts`). DOCX files go through mammoth.
+2. **Items**: a rule-based extractor (`src/extract/items.ts`) finds graded items and their dates. It understands week tables ("Week 5 | … | Quiz due Friday"), week rows with date ranges, a date after the word "due", day-of-month cells, and course rules such as "homework is due Fridays". Each item gets a confidence and keeps its source line.
+3. **Weights**: grading statements ("Midterm 25%", "Essay 1 15%", "Quizzes 20%") are spread over the matching items (`src/extract/weights.ts`). Items with no stated weight get a default for their kind and are marked as assumed.
+4. **Load**: weights due in each week are summed across courses (`src/load.ts`). A crunch week carries at least twice the average weekly load and at least 15 points.
+5. **Start-by dates**: exams and projects worth 10% or more get a start date 1–3 weeks before the due date, moved back if the due date sits in a crunch week.
+6. **Calendar**: RFC 5545 all-day events with line folding and escaping (`src/ics.ts`).
+
+## How we tested it
+
+- 14 real syllabi from different universities, every dated graded item labelled by hand (245 items). Labels: `eval/labels/`. Source URLs: `eval/sources.md`. The PDFs themselves are not redistributed.
+- The set was split before tuning (`eval/split.json`, seeded shuffle): 8 development and 6 held-out documents. Held-out documents were run once, after v4 was frozen.
+- Item level (exact due date must match):
+
+| Version | Change | Dev F1 | Held-out F1 |
+|---|---|---|---|
+| v1 | chrono-node on each line | 0.31 | 0.53 |
+| v2 | week context, "due" date priority, policy prose ignored | 0.44 | 0.52 |
+| v3 | fixes from the dev failure review | 0.65 | 0.56 |
+| v4 | posted-vs-due, coverage notes, dated mention beats guessed duplicate | 0.70 | 0.59 |
+| v5* | ignore relative phrases ("1 hour and 20 minutes", "now") | 0.73 | 0.61* |
+
+\*v5 came from testing the chart on real course combinations after the held-out run, so its held-out number is post hoc.
+
+- Week level: every 4-course schedule from the two real terms in the set (71 schedules, 1,207 weeks). Crunch weeks from extracted items vs. from the labels: v4 found 72% of the true crunch weeks, v5 finds 88%; 92% of all weeks are judged the same.
+- Results: `eval/results/`. Re-run with `bun run eval:dev`, `bun run eval:holdout` and `bun run eval:crunch` after downloading the PDFs listed in `eval/sources.md` to `eval/raw/sNN.pdf` and extracting text to `eval/txt/sNN.txt` with `scripts/pdf2txt.mjs`.
+- Unit tests: `bun run test` (ICS folding and escaping, week resolution, clock-time ranges, policy filtering, weight spreading, crunch thresholds, start-date shifting, the sample semester).
+
+## Run locally
+
+```bash
+bun install
+bun run dev      # local dev server
+bun run test     # unit tests
+bun run build    # static build in dist/
+```
+
+## Reused components
+
+| Component | Use | License |
+|---|---|---|
+| [chrono-node](https://github.com/wanasit/chrono) 2.10 | natural-language date parsing | MIT |
+| [PDF.js](https://github.com/mozilla/pdf.js) (pdfjs-dist 6.5) | PDF text extraction in the browser | Apache-2.0 |
+| [mammoth](https://github.com/mwilliamson/mammoth.js) 1.13 | DOCX text extraction | BSD-2-Clause |
+| [Vite](https://vitejs.dev) 8, [TypeScript](https://www.typescriptlang.org) 7, [Vitest](https://vitest.dev) 5 | build and tests | MIT / Apache-2.0 / MIT |
+
+The four syllabi in the sample semester are fictional and were written for this project. Development used AI coding assistants (Anthropic Claude via a coding agent) for code, test and documentation drafting; the extraction rules, labels and measurements were checked against the source documents.
+
+## Limits
+
+- Scanned PDFs without a text layer are not read; paste the text instead.
+- Week-relative dates need the correct "Monday of week 1".
+- An exam described as a multi-day window can be counted more than once; delete the duplicate row.
+- Default weights are assumptions and are marked with `*`; edit them in the review table.
+
+## License
+
+MIT

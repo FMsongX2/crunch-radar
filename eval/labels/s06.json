@@ -1,0 +1,296 @@
+{
+ "id": "s06",
+ "course": "ENSC 1003",
+ "term_start": "2025-08-25",
+ "items": [
+  {
+   "due": [
+    "2025-08-27"
+   ],
+   "kind": "quiz",
+   "title": "Read Me First Quiz"
+  },
+  {
+   "due": [
+    "2025-09-02"
+   ],
+   "kind": "quiz",
+   "title": "Environmental Issues Quiz"
+  },
+  {
+   "due": [
+    "2025-09-09"
+   ],
+   "kind": "quiz",
+   "title": "Chem and Energy Quiz"
+  },
+  {
+   "due": [
+    "2025-09-16"
+   ],
+   "kind": "quiz",
+   "title": "Geoscience Quiz"
+  },
+  {
+   "due": [
+    "2025-09-23"
+   ],
+   "kind": "quiz",
+   "title": "Atmosphere Quiz"
+  },
+  {
+   "due": [
+    "2025-09-30"
+   ],
+   "kind": "quiz",
+   "title": "Population Quiz"
+  },
+  {
+   "due": [
+    "2025-10-07"
+   ],
+   "kind": "quiz",
+   "title": "Ecosystems Quiz"
+  },
+  {
+   "due": [
+    "2025-10-14"
+   ],
+   "kind": "quiz",
+   "title": "Biomes and Landscapes Quiz"
+  },
+  {
+   "due": [
+    "2025-10-21"
+   ],
+   "kind": "quiz",
+   "title": "Biodiversity Quiz"
+  },
+  {
+   "due": [
+    "2025-10-28"
+   ],
+   "kind": "quiz",
+   "title": "Forests Quiz"
+  },
+  {
+   "due": [
+    "2025-11-04"
+   ],
+   "kind": "quiz",
+   "title": "Agriculture Quiz"
+  },
+  {
+   "due": [
+    "2025-11-11"
+   ],
+   "kind": "quiz",
+   "title": "Water Quiz"
+  },
+  {
+   "due": [
+    "2025-11-18"
+   ],
+   "kind": "quiz",
+   "title": "Air Quality Quiz"
+  },
+  {
+   "due": [
+    "2025-11-25",
+    "2025-11-26"
+   ],
+   "kind": "quiz",
+   "title": "Nonrenewable Energy Quiz"
+  },
+  {
+   "due": [
+    "2025-12-05"
+   ],
+   "kind": "quiz",
+   "title": "Renewable Energy Quiz"
+  },
+  {
+   "due": [
+    "2025-09-04"
+   ],
+   "kind": "assignment",
+   "title": "Readings Assignment 1"
+  },
+  {
+   "due": [
+    "2025-09-25"
+   ],
+   "kind": "assignment",
+   "title": "Readings Assignment 2"
+  },
+  {
+   "due": [
+    "2025-10-09"
+   ],
+   "kind": "assignment",
+   "title": "Readings Assignment 3"
+  },
+  {
+   "due": [
+    "2025-10-16"
+   ],
+   "kind": "assignment",
+   "title": "Readings Assignment 4"
+  },
+  {
+   "due": [
+    "2025-11-20"
+   ],
+   "kind": "assignment",
+   "title": "Readings Assignment 5"
+  },
+  {
+   "due": [
+    "2025-09-11"
+   ],
+   "kind": "assignment",
+   "title": "Sustainability Discussion"
+  },
+  {
+   "due": [
+    "2025-09-18"
+   ],
+   "kind": "assignment",
+   "title": "Dead Zones Discussion"
+  },
+  {
+   "due": [
+    "2025-10-02"
+   ],
+   "kind": "assignment",
+   "title": "Population Discussion"
+  },
+  {
+   "due": [
+    "2025-10-30"
+   ],
+   "kind": "assignment",
+   "title": "Tourism Discussion"
+  },
+  {
+   "due": [
+    "2025-11-06"
+   ],
+   "kind": "assignment",
+   "title": "Agriculture Discussion"
+  },
+  {
+   "due": [
+    "2025-11-13"
+   ],
+   "kind": "assignment",
+   "title": "Green Deserts Discussion"
+  },
+  {
+   "due": [
+    "2025-11-25",
+    "2025-11-26"
+   ],
+   "kind": "assignment",
+   "title": "Nonrenewable Energy Discussion"
+  },
+  {
+   "due": [
+    "2025-10-23"
+   ],
+   "kind": "exam",
+   "title": "Test 1"
+  },
+  {
+   "due": [
+    "2025-12-09"
+   ],
+   "kind": "exam",
+   "title": "Test 2"
+  },
+  {
+   "due": [
+    "2025-09-10"
+   ],
+   "kind": "assignment",
+   "title": "Energy Transitions lab"
+  },
+  {
+   "due": [
+    "2025-09-17"
+   ],
+   "kind": "assignment",
+   "title": "Air Quality Story Map lab"
+  },
+  {
+   "due": [
+    "2025-09-24"
+   ],
+   "kind": "assignment",
+   "title": "Exploring Plate Boundaries lab"
+  },
+  {
+   "due": [
+    "2025-10-01"
+   ],
+   "kind": "assignment",
+   "title": "Hurricanes as Heat Engines lab"
+  },
+  {
+   "due": [
+    "2025-10-08"
+   ],
+   "kind": "assignment",
+   "title": "World Population lab"
+  },
+  {
+   "due": [
+    "2025-10-15"
+   ],
+   "kind": "assignment",
+   "title": "Ecosystems Coral Reefs lab"
+  },
+  {
+   "due": [
+    "2025-10-29"
+   ],
+   "kind": "assignment",
+   "title": "Ecoregions of Texas lab"
+  },
+  {
+   "due": [
+    "2025-11-05"
+   ],
+   "kind": "assignment",
+   "title": "Tropical Deforestation lab"
+  },
+  {
+   "due": [
+    "2025-11-12"
+   ],
+   "kind": "assignment",
+   "title": "GMO lab"
+  },
+  {
+   "due": [
+    "2025-11-19"
+   ],
+   "kind": "assignment",
+   "title": "Ocean Circulation lab"
+  },
+  {
+   "due": [
+    "2025-11-26"
+   ],
+   "kind": "assignment",
+   "title": "Volcanic Eruptions lab"
+  },
+  {
+   "due": [
+    "2025-12-04"
+   ],
+   "kind": "assignment",
+   "title": "Switch Energy Documentary lab"
+  }
+ ]
+}

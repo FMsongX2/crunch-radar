@@ -1,0 +1,22 @@
+{
+ "seed": 20261206,
+ "dev": [
+  "s01",
+  "s03",
+  "s04",
+  "s07",
+  "s08",
+  "s09",
+  "s11",
+  "s12"
+ ],
+ "holdout": [
+  "s02",
+  "s05",
+  "s06",
+  "s10",
+  "s14",
+  "s15"
+ ],
+ "note": "s01-s12 split by seeded shuffle; s14 and s15 added to holdout after plan review round 2. s13 failed to download (HTML)."
+}

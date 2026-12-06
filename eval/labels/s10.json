@@ -1,0 +1,141 @@
+{
+ "id": "s10",
+ "course": "OPTI 280",
+ "term_start": "2026-01-12",
+ "items": [
+  {
+   "due": [
+    "2026-01-22"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 1"
+  },
+  {
+   "due": [
+    "2026-01-29"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 2"
+  },
+  {
+   "due": [
+    "2026-02-05"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 3"
+  },
+  {
+   "due": [
+    "2026-02-12"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 4"
+  },
+  {
+   "due": [
+    "2026-02-19"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 5"
+  },
+  {
+   "due": [
+    "2026-02-26"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 6"
+  },
+  {
+   "due": [
+    "2026-03-05"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 7"
+  },
+  {
+   "due": [
+    "2026-03-12",
+    "2026-03-19"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 8"
+  },
+  {
+   "due": [
+    "2026-03-26"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 9"
+  },
+  {
+   "due": [
+    "2026-04-02"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 10"
+  },
+  {
+   "due": [
+    "2026-04-09"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 11"
+  },
+  {
+   "due": [
+    "2026-04-16"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 12"
+  },
+  {
+   "due": [
+    "2026-04-23"
+   ],
+   "kind": "assignment",
+   "title": "Assignment 13"
+  },
+  {
+   "due": [
+    "2026-01-29"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 1"
+  },
+  {
+   "due": [
+    "2026-02-19"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 2"
+  },
+  {
+   "due": [
+    "2026-03-05"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 3"
+  },
+  {
+   "due": [
+    "2026-03-19"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 4"
+  },
+  {
+   "due": [
+    "2026-04-02"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 5"
+  },
+  {
+   "due": [
+    "2026-04-16"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 6"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "s04",
+ "course": "CS435",
+ "term_start": "2025-08-25",
+ "items": [
+  {
+   "due": [
+    "2025-09-19"
+   ],
+   "kind": "assignment",
+   "title": "PA1 submission"
+  },
+  {
+   "due": [
+    "2025-10-08"
+   ],
+   "kind": "exam",
+   "title": "Midterm"
+  },
+  {
+   "due": [
+    "2025-10-17"
+   ],
+   "kind": "assignment",
+   "title": "PA2 submission"
+  },
+  {
+   "due": [
+    "2025-10-31"
+   ],
+   "kind": "assignment",
+   "title": "PA3 submission"
+  },
+  {
+   "due": [
+    "2025-11-04"
+   ],
+   "kind": "project",
+   "title": "Term Project Proposal"
+  },
+  {
+   "due": [
+    "2025-12-04"
+   ],
+   "kind": "project",
+   "title": "Final Term Project report"
+  },
+  {
+   "due": [
+    "2025-12-12"
+   ],
+   "kind": "project",
+   "title": "Final Presentation"
+  },
+  {
+   "due": [
+    "2025-12-17"
+   ],
+   "kind": "exam",
+   "title": "Final Exam"
+  }
+ ]
+}

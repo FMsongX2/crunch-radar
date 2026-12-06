@@ -1,0 +1,236 @@
+{
+ "summary": {
+  "set": "dev",
+  "docs": 8,
+  "gold": 114,
+  "predicted": 234,
+  "recall_exact": 0.667,
+  "precision_exact": 0.325,
+  "f1_exact": 0.437,
+  "recall_within3days": 0.921
+ },
+ "rows": [
+  {
+   "id": "s01",
+   "gold": 10,
+   "pred": 33,
+   "exact": 6,
+   "within3days": 4,
+   "missed": [],
+   "extra": [
+    "2025-10-27 project Oct 27- | Basal Animal Phyla and | Chapters 9-10 | Presentation 1",
+    "2025-11-28 quiz Quizzes | 1-4",
+    "2025-11-28 exam Mid-Term Exam | 1-4",
+    "2025-10-31 assignment Assignment Type | Weight",
+    "2025-10-31 quiz Quizzes | 25%",
+    "2025-10-31 exam Mid-Term Exam | 25%",
+    "2025-10-31 exam Final Exam | 30%",
+    "2025-10-31 assignment In cases where the assignment is not returned with feedback within the stated pe",
+    "2025-11-14 assignment o University communications (including emails and discussion board posts, etc.)",
+    "2025-11-21 assignment Students are expected to complete weekly discussion board posts online. This is ",
+    "2025-11-21 assignment • | Impersonation in classroom context (e.g. composing discussion board posts)",
+    "2025-11-21 assignment • | Writing a draft of a writing assignment",
+    "2025-11-28 project information collection, and presentation. The university expects students to sub",
+    "2025-11-28 project to express original ideas, cite sources, work independently, and report results ",
+    "2025-11-28 exam Courses at Carolina University will utilize proctoring for select exams to ensur",
+    "2025-11-28 project marks around those words in the text of a paper and by appropriate citations. Pl",
+    "2025-11-28 project in an oral, written, or media project submitted for academic credit or for some ",
+    "2025-11-28 project • | Having another person write a paper;",
+    "2025-11-28 project • | Buying or procuring a ready-made paper from a research paper “service” on th",
+    "2025-12-05 assignment seek to resolve the matter by informal discussion with the faculty member.",
+    "2025-12-05 assignment If the discussion is in person, it is recommended that the student follow up wit",
+    "2025-12-05 assignment summarizing the discussion (complaint and resolution if one is reached).",
+    "2025-12-05 assignment If the discussion with the faculty member does not resolve the issue, the studen"
+   ]
+  },
+  {
+   "id": "s03",
+   "gold": 21,
+   "pred": 36,
+   "exact": 18,
+   "within3days": 2,
+   "missed": [
+    "2025-12-11 Participation worksheets"
+   ],
+   "extra": [
+    "2025-08-19 assignment ● Start homework assignments the day they are posted, don’t wait until the night",
+    "2025-08-29 assignment HW 3 posted | HW 2 due",
+    "2025-09-05 assignment HW 4 posted | HW 3 due",
+    "2025-09-12 exam Midterm 1 | HW 4 due",
+    "2025-09-19 assignment HW 5 posted | (covers",
+    "2025-09-19 assignment HW 1-4)",
+    "2025-09-26 assignment HW 6 posted | HW 5 due",
+    "2025-10-03 assignment HW 7 posted | HW 6 due",
+    "2025-10-17 exam Midterm 2 | HW 7 due",
+    "2025-10-24 assignment HW 8 posted | (covers",
+    "2025-10-24 assignment HW 5-7)",
+    "2025-10-31 assignment HW 9 posted | HW 8 due",
+    "2025-11-07 assignment HW 10 posted | HW 9 due",
+    "2025-11-14 exam Midterm 3 | HW 10 due",
+    "2025-11-21 assignment HW 11 posted | (covers",
+    "2025-11-21 assignment HW 8-10)"
+   ]
+  },
+  {
+   "id": "s04",
+   "gold": 8,
+   "pred": 35,
+   "exact": 6,
+   "within3days": 2,
+   "missed": [],
+   "extra": [
+    "2025-09-02 assignment If the submission deadline is September 1 and you submit your assignment on Sept",
+    "2025-10-12 exam Section 801/802: Online exam – a single 75-minute session between 4:00PM October",
+    "2025-10-13 exam 3:59PM October 13, 2025. Students may take the exam any time in this window.",
+    "2025-12-17 exam Section 801/802: Online exam – a single 120-minute session between 11:50AM Decem",
+    "2025-12-18 exam 11:49AM December 18, 2025 (Students may take the exam any time in this window. S",
+    "2025-08-25 exam 120 minutes to complete the exam.)",
+    "2025-08-29 quiz 1 | Introduction | MYP | session Quiz/Worksheet",
+    "2025-09-05 quiz 2 | Introduction to MapReduce | MYP | session Quiz/Worksheet",
+    "2025-09-12 quiz 3 | MapReduce Design Patterns | Quiz/Worksheet",
+    "2025-09-26 quiz 5 | MapReduce Design Patterns | Quiz/Worksheet",
+    "2025-10-03 quiz 6 | Web-Scale Link Analysis | Quiz/Worksheet",
+    "2025-10-10 exam 7 | Web-Scale Link Analysis | Midterm | Worksheet, midterm preparation",
+    "2025-10-24 quiz 9 | Recommendation systems | Quiz/Worksheet",
+    "2025-11-07 quiz 11 | Scalable Machine Learning (using Term | Project Quiz/Worksheet",
+    "2025-11-14 quiz 12 | Scalable Machine Learning (using | Quiz/Worksheet",
+    "2025-11-21 quiz 13 | Distributed File Systems | Quiz/Worksheet",
+    "2025-12-05 quiz 15 | NoSQL Databases | Final Term Project Quiz/Worksheet",
+    "2025-12-12 project written work at ANY stage is prohibited. Turning in code or an essay (e.g., proj",
+    "2025-12-12 quiz * You will struggle with the in-classroom quizzes and exams where you will not h",
+    "2025-12-12 project We will ask each of you to write (or agree) and sign in the following statement ",
+    "2025-12-12 exam online exam.",
+    "2025-12-12 project Important information for students: All students are expected and required to re",
+    "2025-12-12 project Reporter. Do not ask your instructor to report for you.",
+    "2025-12-12 project You may also report concerns in your academic or living spaces regarding COVID e",
+    "2025-12-12 exam who report symptoms or a positive antigen test through the COVID Reporter may be",
+    "2025-12-12 exam test through the CSU Health Network's medical services for students.",
+    "2025-12-12 assignment This manifests in this class in our in-class discussions, discussion posts, and "
+   ]
+  },
+  {
+   "id": "s07",
+   "gold": 14,
+   "pred": 13,
+   "exact": 11,
+   "within3days": 0,
+   "missed": [
+    "2025-09-12 Primary Source Analysis 1",
+    "2025-10-24 Primary Source Analysis 2",
+    "2025-12-05 Primary Source Analysis 3"
+   ],
+   "extra": [
+    "2025-09-01 quiz CLASS MONDAY | Cultures,” Reading Quiz | by 11:59 pm",
+    "2025-10-10 exam Week 7 | Read American Yawp, Ch. 7: “The Early | Exam on Friday during"
+   ]
+  },
+  {
+   "id": "s08",
+   "gold": 3,
+   "pred": 7,
+   "exact": 2,
+   "within3days": 0,
+   "missed": [
+    "2025-10-15 Midterm 1"
+   ],
+   "extra": [
+    "2025-12-08 exam Midterm | 10/15 | 13.8 | 12/08",
+    "2025-09-01 assignment ● Please do not wait till the last minute to do each assignment; plan ahead",
+    "2025-09-01 quiz ● Quizzes are timed for 20 minutes; no resources are allowed during the quiz.",
+    "2025-08-25 quiz ● The topics for each quiz are typically the material covered the week before.",
+    "2025-09-02 assignment ○ Expect each written assignment to take approximately 8-12 hours."
+   ]
+  },
+  {
+   "id": "s09",
+   "gold": 21,
+   "pred": 28,
+   "exact": 12,
+   "within3days": 5,
+   "missed": [
+    "2026-01-25 1.1 Student Introductions",
+    "2026-01-25 1.3 Quiz: Health Informatics",
+    "2026-03-22 5.2 Critical Thinking",
+    "2026-05-08 Final Exam"
+   ],
+   "extra": [
+    "2026-01-20 exam instructor by email on the day of the exam or no later than the following day",
+    "2026-02-27 project Planning | Project Planning",
+    "2026-03-06 exam Week 7: Mar. 2-6 | Reading Week | Study for Midterm",
+    "2026-03-06 exam Exam",
+    "2026-03-13 exam after the midterm",
+    "2027-04-16 exam Week 16 Apr. 27-May 1 Reading Week | Study for Final Exam",
+    "2026-05-15 exam Week 17 May. 4-8 | FINAL EXAM | Complete Final Exam | Timed Exam: Online",
+    "2026-05-15 project organized presentation | or inadequate. Poor | not follow outline and | reasonab",
+    "2026-05-15 project conclusion. Presentation | audience difficulty | outline and objectives. | body ",
+    "2026-05-15 project follows stated objectives | following presentation. | Some use of | conclusion.",
+    "2026-05-15 project and includes transitions | transitions. | Presentation follows"
+   ]
+  },
+  {
+   "id": "s11",
+   "gold": 22,
+   "pred": 47,
+   "exact": 19,
+   "within3days": 3,
+   "missed": [],
+   "extra": [
+    "2026-01-20 assignment 8:30 am on the day we start the chapter. The due dates are stated at the end of ",
+    "2026-01-19 exam “You have 2 hours and 45 minutes to complete this exam. No one will be allowed t",
+    "2026-01-30 assignment 13 | 2,3,4,5,9,12,15,17,20, | 1,5 | HW due January 30 before",
+    "2026-02-13 assignment 14 | 3,4,5,6,12,19,22 | HW due February 13 before",
+    "2026-02-27 assignment 15 | 2,3,4,11,12,15,17 | HW due February 27 before",
+    "2026-03-06 assignment 16 | 2,8,9,10,13 | HW due March 6 before 5:00",
+    "2026-03-13 assignment 17 | 3,4,5,7,8,11,16,19 | HW due March 13 before 5:00",
+    "2026-04-10 assignment 20 | 4,5,6,7,9,11,21,22, | 2 | HW Due April 10 before 5:00",
+    "2026-04-17 assignment 25 | 1,2,3,7,10,20,22,23 | HW due April 17 before 5:00",
+    "2026-05-01 assignment 22 | 3,6,9,12,16 | HW due May 1 before 5:00 pm",
+    "2026-05-08 assignment 23 | 1,2,3,7,10,20,22,23 | HW due May 8 before 5:00 pm",
+    "2026-01-30 quiz Week 2 | 26 | Chapter 13 ASP Quiz due before 8:30 am",
+    "2026-02-02 quiz Week 3 | February 2 | Chapter 14 ASP Quiz due before 8:30 am",
+    "2026-02-20 exam Week 5 | 16 | Exam I Chapters 13 & 14",
+    "2026-02-20 quiz 18 | Chapter 15 ASP Quiz due before 8:30 am",
+    "2026-03-02 quiz Week 7 | March 2 | Chapter 16 ASP Quiz due before 8:30 am",
+    "2026-03-09 quiz Week 8 | March 9 | Chapter 17 ASP Quiz due before 8:30 am",
+    "2026-03-27 exam 25 | Exam II Chapters 15, 16, & 17",
+    "2026-04-03 quiz Week 11 | 30 | Chapter 20 ASP Quiz due before 8:30 am",
+    "2026-04-17 quiz Week 13 | 13 | Chapter 25 ASP Quiz due before 8:30 am",
+    "2026-04-24 exam 22 | Exam III Chapters 20 & 25",
+    "2026-04-24 quiz 24 | Chapter 22 ASP Quiz due before 8:30 am",
+    "2026-05-01 quiz May 1 | Chapter 23 ASP Quiz due before 8:30 am",
+    "2026-05-08 exam 8 | Review - Final Exam",
+    "2026-05-12 exam FINAL EXAM | Tuesday, May 12 | 7am – 9:45 am"
+   ]
+  },
+  {
+   "id": "s12",
+   "gold": 15,
+   "pred": 35,
+   "exact": 2,
+   "within3days": 13,
+   "missed": [],
+   "extra": [
+    "2026-04-10 exam Week 13 | Review & Catchup | Exam 3",
+    "2026-04-24 exam Finals Week | - | Final Exam:",
+    "2026-04-24 assignment ● Homework (15% of final grade) - Homework is delivered online through the",
+    "2026-04-24 exam accepted until the final exam for 80% credit.",
+    "2026-04-24 quiz ● Quizzes (15% of final grade) - There will be weekly quizzes given in class on",
+    "2026-04-24 quiz Thursdays. There are 11 quizzes in total including a mandatory syllabus quiz in",
+    "2026-04-24 quiz retaken. Notes are not allowed on quizzes.",
+    "2026-04-24 exam ● Exams (45% of final grade) - There will be three midterm exams which are",
+    "2026-04-24 exam exam will be arranged.",
+    "2026-04-24 exam o Exam 1: Jan 29, 6:00 pm - 7:20 pm",
+    "2026-04-24 exam o Exam 2: March 5, 6:00 pm - 7:20 pm",
+    "2026-04-24 exam ● Final Exam (25% of final grade) - Final Exam. The final exam is a",
+    "2026-04-24 exam comprehensive exam covering all topics in the course. | A two-sided sheet of",
+    "2026-04-24 exam hand written notes (8.5x11) will be allowed on the final exam. The final exam",
+    "2026-04-22 exam Final Exam: Wednesday, April 29th, 1:00 – 3:00 pm",
+    "2026-01-19 exam in this class, work out final exam arrangements with your two instructors within",
+    "2026-04-24 assignment It is the student’s responsibility to ensure the accuracy of all recorded homewo",
+    "2026-01-19 assignment two weeks from when the assignment was returned.",
+    "2026-04-24 quiz The use of calculators on exams and quizzes is not permitted in Math 1060.",
+    "2026-04-24 project required to report to OEO, but may have other reporting obligations. Learn more "
+   ]
+  }
+ ]
+}

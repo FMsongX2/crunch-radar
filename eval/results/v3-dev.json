@@ -1,0 +1,188 @@
+{
+ "summary": {
+  "set": "dev",
+  "docs": 8,
+  "gold": 114,
+  "predicted": 180,
+  "recall_exact": 0.833,
+  "precision_exact": 0.528,
+  "f1_exact": 0.646,
+  "recall_within3days": 0.904
+ },
+ "rows": [
+  {
+   "id": "s01",
+   "gold": 10,
+   "pred": 14,
+   "exact": 9,
+   "within3days": 0,
+   "missed": [
+    "2025-11-02 Presentation 1"
+   ],
+   "extra": [
+    "2025-10-27 project Oct 27- | Basal Animal Phyla and | Chapters 9-10 | Presentation 1",
+    "2025-11-28 quiz Quizzes | 1-4",
+    "2025-11-28 exam Mid-Term Exam | 1-4",
+    "2025-11-28 exam Final Exam | 1-4",
+    "2025-10-31 assignment Assignment Type | Weight"
+   ]
+  },
+  {
+   "id": "s03",
+   "gold": 21,
+   "pred": 36,
+   "exact": 18,
+   "within3days": 2,
+   "missed": [
+    "2025-12-11 Participation worksheets"
+   ],
+   "extra": [
+    "2025-08-19 assignment ● Start homework assignments the day they are posted, don’t wait until the night",
+    "2025-08-29 assignment HW 3 posted | HW 2 due",
+    "2025-09-05 assignment HW 4 posted | HW 3 due",
+    "2025-09-12 exam Midterm 1 | HW 4 due",
+    "2025-09-19 assignment HW 5 posted | (covers",
+    "2025-09-19 assignment HW 1-4)",
+    "2025-09-26 assignment HW 6 posted | HW 5 due",
+    "2025-10-03 assignment HW 7 posted | HW 6 due",
+    "2025-10-17 exam Midterm 2 | HW 7 due",
+    "2025-10-24 assignment HW 8 posted | (covers",
+    "2025-10-24 assignment HW 5-7)",
+    "2025-10-31 assignment HW 9 posted | HW 8 due",
+    "2025-11-07 assignment HW 10 posted | HW 9 due",
+    "2025-11-14 exam Midterm 3 | HW 10 due",
+    "2025-11-21 assignment HW 11 posted | (covers",
+    "2025-11-21 assignment HW 8-10)"
+   ]
+  },
+  {
+   "id": "s04",
+   "gold": 8,
+   "pred": 25,
+   "exact": 6,
+   "within3days": 1,
+   "missed": [
+    "2025-12-12 Final Presentation"
+   ],
+   "extra": [
+    "2025-09-02 assignment If the submission deadline is September 1 and you submit your assignment on Sept",
+    "2025-10-12 exam Section 801/802: Online exam – a single 75-minute session between 4:00PM October",
+    "2025-10-13 exam 3:59PM October 13, 2025. Students may take the exam any time in this window.",
+    "2025-12-17 exam Section 801/802: Online exam – a single 120-minute session between 11:50AM Decem",
+    "2025-12-18 exam 11:49AM December 18, 2025 (Students may take the exam any time in this window. S",
+    "2025-08-25 exam 120 minutes to complete the exam.)",
+    "2025-08-29 quiz 1 | Introduction | MYP | session Quiz/Worksheet",
+    "2025-09-02 quiz 2 | Introduction to MapReduce | MYP | session Quiz/Worksheet",
+    "2025-09-12 quiz 3 | MapReduce Design Patterns | Quiz/Worksheet",
+    "2025-09-26 quiz 5 | MapReduce Design Patterns | Quiz/Worksheet",
+    "2025-10-03 quiz 6 | Web-Scale Link Analysis | Quiz/Worksheet",
+    "2025-10-07 exam 7 | Web-Scale Link Analysis | Midterm | Worksheet, midterm preparation",
+    "2025-10-24 quiz 9 | Recommendation systems | Quiz/Worksheet",
+    "2025-11-07 quiz 11 | Scalable Machine Learning (using Term | Project Quiz/Worksheet",
+    "2025-11-12 quiz 12 | Scalable Machine Learning (using | Quiz/Worksheet",
+    "2025-11-21 quiz 13 | Distributed File Systems | Quiz/Worksheet",
+    "2025-12-05 quiz 15 | NoSQL Databases | Final Term Project Quiz/Worksheet",
+    "2025-12-17 project 16 | Term Project Presentations | Final Presentation | Students Presentations"
+   ]
+  },
+  {
+   "id": "s07",
+   "gold": 14,
+   "pred": 13,
+   "exact": 11,
+   "within3days": 0,
+   "missed": [
+    "2025-09-12 Primary Source Analysis 1",
+    "2025-10-24 Primary Source Analysis 2",
+    "2025-12-05 Primary Source Analysis 3"
+   ],
+   "extra": [
+    "2025-09-01 quiz CLASS MONDAY | Cultures,” Reading Quiz | by 11:59 pm",
+    "2025-10-10 exam Week 7 | Read American Yawp, Ch. 7: “The Early | Exam on Friday during"
+   ]
+  },
+  {
+   "id": "s08",
+   "gold": 3,
+   "pred": 7,
+   "exact": 2,
+   "within3days": 0,
+   "missed": [
+    "2025-10-15 Midterm 1"
+   ],
+   "extra": [
+    "2025-12-08 exam Midterm | 10/15 | 13.8 | 12/08",
+    "2025-09-01 assignment ● Please do not wait till the last minute to do each assignment; plan ahead",
+    "2025-09-01 quiz ● Quizzes are timed for 20 minutes; no resources are allowed during the quiz.",
+    "2025-08-25 quiz ● The topics for each quiz are typically the material covered the week before.",
+    "2025-09-02 assignment ○ Expect each written assignment to take approximately 8-12 hours."
+   ]
+  },
+  {
+   "id": "s09",
+   "gold": 21,
+   "pred": 25,
+   "exact": 12,
+   "within3days": 5,
+   "missed": [
+    "2026-01-25 1.1 Student Introductions",
+    "2026-03-22 5.2 Critical Thinking",
+    "2026-04-05 7.2 Quiz AI, ML and Big Data",
+    "2026-05-08 Final Exam"
+   ],
+   "extra": [
+    "2026-01-20 exam instructor by email on the day of the exam or no later than the following day",
+    "2026-02-27 project Planning | Project Planning",
+    "2026-03-06 exam Week 7: Mar. 2-6 | Reading Week | Study for Midterm",
+    "2026-03-06 exam Exam",
+    "2026-03-13 exam after the midterm",
+    "2026-03-30 quiz Week 11: Mar. 30- Apr. Artificial Intelligence Watch Videos in 6.3 7.2 Quiz AI, ",
+    "2027-04-16 exam Week 16 Apr. 27-May 1 Reading Week | Study for Final Exam",
+    "2026-05-17 exam Week 17 May. 4-8 | FINAL EXAM | Complete Final Exam | Timed Exam: Online"
+   ]
+  },
+  {
+   "id": "s11",
+   "gold": 22,
+   "pred": 38,
+   "exact": 22,
+   "within3days": 0,
+   "missed": [],
+   "extra": [
+    "2026-01-20 assignment 8:30 am on the day we start the chapter. The due dates are stated at the end of ",
+    "2026-01-19 exam “You have 2 hours and 45 minutes to complete this exam. No one will be allowed t",
+    "2026-01-30 assignment 13 | 2,3,4,5,9,12,15,17,20, | 1,5 | HW due January 30 before",
+    "2026-02-13 assignment 14 | 3,4,5,6,12,19,22 | HW due February 13 before",
+    "2026-02-27 assignment 15 | 2,3,4,11,12,15,17 | HW due February 27 before",
+    "2026-03-06 assignment 16 | 2,8,9,10,13 | HW due March 6 before 5:00",
+    "2026-03-13 assignment 17 | 3,4,5,7,8,11,16,19 | HW due March 13 before 5:00",
+    "2026-04-10 assignment 20 | 4,5,6,7,9,11,21,22, | 2 | HW Due April 10 before 5:00",
+    "2026-04-17 assignment 25 | 1,2,3,7,10,20,22,23 | HW due April 17 before 5:00",
+    "2026-05-01 assignment 22 | 3,6,9,12,16 | HW due May 1 before 5:00 pm",
+    "2026-05-08 assignment 23 | 1,2,3,7,10,20,22,23 | HW due May 8 before 5:00 pm",
+    "2026-02-13 exam 13 | Review for Exam I - Chapter 13 & 14",
+    "2026-03-23 exam Week 10 | 23 | Review for Exam II - Chapters 15, 16 & 17",
+    "2026-04-20 exam Week 14 | 20 | Review for Exam III - Chapters 20 & 25",
+    "2026-05-08 exam 8 | Review - Final Exam",
+    "2026-05-12 exam FINAL EXAM | Tuesday, May 12 | 7am – 9:45 am"
+   ]
+  },
+  {
+   "id": "s12",
+   "gold": 15,
+   "pred": 22,
+   "exact": 15,
+   "within3days": 0,
+   "missed": [],
+   "extra": [
+    "2026-01-30 exam Week 4 | Sections: 2.2 | Exam 1",
+    "2026-03-06 exam 3/2 - 3/6 | Exam 2",
+    "2026-04-10 exam Week 13 | Review & Catchup | Exam 3",
+    "2026-04-29 exam Finals Week | - | Final Exam:",
+    "2026-04-29 exam Final Exam: Wednesday, April 29th, 1:00 – 3:00 pm",
+    "2026-01-19 exam in this class, work out final exam arrangements with your two instructors within",
+    "2026-01-19 assignment two weeks from when the assignment was returned."
+   ]
+  }
+ ]
+}

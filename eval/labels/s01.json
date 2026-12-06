@@ -1,0 +1,77 @@
+{
+ "id": "s01",
+ "course": "BG 250 Zoology",
+ "term_start": "2025-10-13",
+ "items": [
+  {
+   "due": [
+    "2025-10-19"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 1"
+  },
+  {
+   "due": [
+    "2025-10-26"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 2"
+  },
+  {
+   "due": [
+    "2025-11-02"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 3"
+  },
+  {
+   "due": [
+    "2025-11-02"
+   ],
+   "kind": "project",
+   "title": "Presentation 1"
+  },
+  {
+   "due": [
+    "2025-11-09"
+   ],
+   "kind": "exam",
+   "title": "Mid-Term Exam"
+  },
+  {
+   "due": [
+    "2025-11-16"
+   ],
+   "kind": "project",
+   "title": "Presentation 2"
+  },
+  {
+   "due": [
+    "2025-11-16"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 4"
+  },
+  {
+   "due": [
+    "2025-11-23"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 5"
+  },
+  {
+   "due": [
+    "2025-11-30"
+   ],
+   "kind": "project",
+   "title": "Presentation 3"
+  },
+  {
+   "due": [
+    "2025-11-30"
+   ],
+   "kind": "exam",
+   "title": "Final Exam"
+  }
+ ]
+}

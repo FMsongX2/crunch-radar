@@ -1,0 +1,224 @@
+{
+ "id": "s15",
+ "course": "BIOL 1306",
+ "term_start": "2025-08-25",
+ "items": [
+  {
+   "due": [
+    "2025-08-31"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 1 Homework"
+  },
+  {
+   "due": [
+    "2025-08-31"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 1 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-09-07"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 2 Homework"
+  },
+  {
+   "due": [
+    "2025-09-07"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 2 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-09-14"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 3 Homework"
+  },
+  {
+   "due": [
+    "2025-09-14"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 3 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-09-28"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 4 and 26 Homework"
+  },
+  {
+   "due": [
+    "2025-09-28"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 4 and 26 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-10-05"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 5 Homework"
+  },
+  {
+   "due": [
+    "2025-10-05"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 5 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-10-12"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 6 Homework"
+  },
+  {
+   "due": [
+    "2025-10-12"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 6 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-10-19"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 7 Homework"
+  },
+  {
+   "due": [
+    "2025-10-19"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 7 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-10-26"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 8 Homework"
+  },
+  {
+   "due": [
+    "2025-10-26"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 8 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-11-02"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 10 Homework"
+  },
+  {
+   "due": [
+    "2025-11-02"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 10 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-11-09"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 11 Homework"
+  },
+  {
+   "due": [
+    "2025-11-09"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 11 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-11-16"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 12 and 13 Homework"
+  },
+  {
+   "due": [
+    "2025-11-16"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 12 and 13 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-11-30"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 14 Homework"
+  },
+  {
+   "due": [
+    "2025-11-30"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 14 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-12-07"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 15 Homework"
+  },
+  {
+   "due": [
+    "2025-12-07"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 15 SmartBook Quiz"
+  },
+  {
+   "due": [
+    "2025-09-16"
+   ],
+   "kind": "exam",
+   "title": "Exam 1"
+  },
+  {
+   "due": [
+    "2025-10-07"
+   ],
+   "kind": "exam",
+   "title": "Exam 2"
+  },
+  {
+   "due": [
+    "2025-10-28"
+   ],
+   "kind": "exam",
+   "title": "Exam 3"
+  },
+  {
+   "due": [
+    "2025-11-18"
+   ],
+   "kind": "exam",
+   "title": "Exam 4"
+  },
+  {
+   "due": [
+    "2025-12-09"
+   ],
+   "kind": "exam",
+   "title": "Final Cumulative Exam"
+  }
+ ]
+}

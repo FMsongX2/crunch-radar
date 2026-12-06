@@ -1,0 +1,178 @@
+{
+ "summary": {
+  "set": "holdout",
+  "docs": 6,
+  "gold": 131,
+  "predicted": 132,
+  "recall_exact": 0.534,
+  "precision_exact": 0.53,
+  "f1_exact": 0.532,
+  "recall_within3days": 0.626
+ },
+ "rows": [
+  {
+   "id": "s02",
+   "gold": 6,
+   "pred": 9,
+   "exact": 6,
+   "within3days": 0,
+   "missed": [],
+   "extra": [
+    "2025-09-18 exam 10 | Th | 18-Sep | Exam 1 (09:10 – 10:30 am)",
+    "2025-10-30 exam 20 | Th | 30-Oct | Exam 2 (09:10 – 10:30 am)",
+    "2025-12-09 exam 30 | Tu | 9-Dec | Final Exam (8:00 – 10:00 am)"
+   ]
+  },
+  {
+   "id": "s05",
+   "gold": 12,
+   "pred": 13,
+   "exact": 10,
+   "within3days": 0,
+   "missed": [
+    "2025-09-29 Exam1",
+    "2025-11-24 Exam2"
+   ],
+   "extra": [
+    "2025-08-26 exam to complete the exam in D2L from 10:00 a.m. to 11:59 p.m. The students have",
+    "2025-08-25 exam 1 hour and 20 minutes to complete the exam at one sitting within this certain",
+    "2025-08-25 exam students have 2 hours to complete the exam at one sitting within this certain"
+   ]
+  },
+  {
+   "id": "s06",
+   "gold": 41,
+   "pred": 39,
+   "exact": 22,
+   "within3days": 4,
+   "missed": [
+    "2025-09-23 Atmosphere Quiz",
+    "2025-09-30 Population Quiz",
+    "2025-10-21 Biodiversity Quiz",
+    "2025-10-09 Readings Assignment 3",
+    "2025-10-16 Readings Assignment 4",
+    "2025-10-30 Tourism Discussion",
+    "2025-09-10 Energy Transitions lab",
+    "2025-09-17 Air Quality Story Map lab",
+    "2025-09-24 Exploring Plate Boundaries lab",
+    "2025-10-01 Hurricanes as Heat Engines lab",
+    "2025-10-08 World Population lab",
+    "2025-10-29 Ecoregions of Texas lab",
+    "2025-11-05 Tropical Deforestation lab",
+    "2025-11-12 GMO lab",
+    "2025-12-04 Switch Energy Documentary lab"
+   ],
+   "extra": [
+    "2025-08-26 quiz Quizzes (15 at 10 pts each) | 150",
+    "2025-08-25 quiz completed within 25 minutes. Quiz scores will contribute to 15% of the final",
+    "2025-08-25 exam test must be completed within 90 minutes.",
+    "2025-08-26 exam The midterm Test covers Chapters 1 - 8 in the textbook. There are quiz",
+    "2025-08-25 exam available now on D2L. The test comprises multiple choice and true-false",
+    "2025-08-26 exam The end-of-term test covers Chapters 10 through 15 in the textbook. There are",
+    "2025-08-25 exam available now on D2L. The test comprises multiple choice and true-false",
+    "2025-09-08 quiz 9/8 to 9/12 | Take Geoscience Quiz | Quiz due 9/16",
+    "2025-10-17 quiz 10/17 | Take Biodiversity Quiz | Quiz due 10/21",
+    "2025-11-26 quiz Week 13 | Read chapter 14 and View | Quiz due 11/26",
+    "2025-11-25 quiz Week 14 | Thanksgiving Holiday week | Quiz due 11/25",
+    "2025-12-09 exam Week 16 finals | Test 2 is due | Test 2 due 12/9",
+    "2025-12-08 assignment 12/8 to 12/12 | Submit extra credit discussion | Xcred discussion"
+   ]
+  },
+  {
+   "id": "s10",
+   "gold": 19,
+   "pred": 2,
+   "exact": 0,
+   "within3days": 1,
+   "missed": [
+    "2026-01-29 Assignment 2",
+    "2026-02-05 Assignment 3",
+    "2026-02-12 Assignment 4",
+    "2026-02-19 Assignment 5",
+    "2026-02-26 Assignment 6",
+    "2026-03-05 Assignment 7",
+    "2026-03-12 Assignment 8",
+    "2026-03-26 Assignment 9",
+    "2026-04-02 Assignment 10",
+    "2026-04-09 Assignment 11",
+    "2026-04-16 Assignment 12",
+    "2026-04-23 Assignment 13",
+    "2026-01-29 Quiz 1",
+    "2026-02-19 Quiz 2",
+    "2026-03-05 Quiz 3",
+    "2026-03-19 Quiz 4",
+    "2026-04-02 Quiz 5",
+    "2026-04-16 Quiz 6"
+   ],
+   "extra": [
+    "2026-01-12 assignment No class. All late and extra credit homework assignments are due today."
+   ]
+  },
+  {
+   "id": "s14",
+   "gold": 22,
+   "pred": 34,
+   "exact": 17,
+   "within3days": 0,
+   "missed": [
+    "2025-08-28 Proof of SONA Registration",
+    "2025-09-11 Getting to Know You Discussion",
+    "2025-10-02 Online library tutorial",
+    "2025-12-08 Research participation hours",
+    "2025-12-11 Final Exam"
+   ],
+   "extra": [
+    "2025-08-19 quiz Chapter Quizzes | Video Quizzes | Due Date by 11:59",
+    "2025-08-18 assignment 2) | Half of your research credit participation or 2 credit hours of your 4 hour",
+    "2025-08-28 quiz *Quiz on Syllabus(P) due (8/28) by 11:59 p.m.*",
+    "2025-09-02 quiz 3 | 9/2 | [REVEL Chapter 1 Quiz due Sunday, 8/31/2025 by 11:59P.M.]",
+    "2025-09-09 quiz 4 | 9/9 | [REVEL Chapter 2 Quiz due Sunday, 9/7/2025 by 11:59P.M.]",
+    "2025-09-16 quiz 5 | 9/16 | [REVEL Chapter 4 Quiz due Sunday, 9/14/2025 by",
+    "2025-09-23 quiz 6 | 9/23 | [REVEL Chapter 5 Quiz & Video Quiz: Operant Conditioning:",
+    "2025-08-18 exam ^^FIRST EXAM TODAY(9/25) (Chapters 1-5)^^",
+    "2025-09-30 quiz 7 | 9/30 | [REVEL Chapter 6 Quiz & Video Quiz: Memory: Reasons for",
+    "2025-10-07 quiz 8 | 10/7 | [REVEL Chapter 7 Quiz & Video Quiz: Confirmation Bias,",
+    "2025-10-14 quiz 9 | 10/14 [REVEL Chapter 8 Quiz due Sunday, 10/12/2025 by",
+    "2025-10-21 quiz 10 | 10/21 [REVEL Chapter 9 Quiz due Sunday, 10/19/2025 by",
+    "2025-10-28 exam 11 | 10/28 | ^^ SECOND EXAM TODAY (10/28)(Chapters 6-9)^^",
+    "2025-11-04 quiz 12 | 11/4 | [REVEL Chapter 11 Quiz & Video Quiz: Psychology and",
+    "2025-11-18 quiz 14 | 11/18 [REVEL Chapter 12 Quiz & Video Quiz: Social Psychology:",
+    "2025-11-25 quiz 15 | 11/25 [REVEL Chapter Quiz for Chapter 14 due Sunday,",
+    "2025-12-02 quiz 16 | 12/2 | [REVEL Chapter Quiz for Chapter 15 due Sunday,"
+   ]
+  },
+  {
+   "id": "s15",
+   "gold": 31,
+   "pred": 35,
+   "exact": 15,
+   "within3days": 7,
+   "missed": [
+    "2025-09-07 Chapter 2 SmartBook Quiz",
+    "2025-10-05 Chapter 5 Homework",
+    "2025-10-12 Chapter 6 SmartBook Quiz",
+    "2025-10-19 Chapter 7 Homework",
+    "2025-11-02 Chapter 10 SmartBook Quiz",
+    "2025-11-09 Chapter 11 Homework",
+    "2025-11-16 Chapter 12 and 13 SmartBook Quiz",
+    "2025-11-30 Chapter 14 SmartBook Quiz",
+    "2025-12-07 Chapter 15 SmartBook Quiz"
+   ],
+   "extra": [
+    "2025-08-25 exam until the night before to study for an exam or complete an assignment. **",
+    "2025-08-25 exam for the assessment. Students that cheat a second time on a lecture exam will be ",
+    "2025-08-25 quiz 2. Chapter 1 SmartBook Quiz | @ 11:59PM",
+    "2025-08-25 quiz 1 | Molecules and Properties of | 2. Chapter 2 SmartBook Quiz | @11:59PM",
+    "2025-09-23 assignment T 9/23 | Cell Structures and Viruses | 1. Chapter 4 and 26 Homework | Sun, 9/28",
+    "2025-08-25 quiz 2. Chapter 6 SmartBook Quiz | @11:59PM",
+    "2025-10-14 assignment T 10/14 | How Cells Harvest Energy | 1. Chapter 7 Homework | Sun, 10/19",
+    "2025-08-25 quiz 2. Chapter 10 SmartBook Quiz | @11:59PM",
+    "2025-11-04 assignment T 11/4 | Sexual Reproduction and Meiosis | 1. Chapter 11 Homework | Sun, 11/9",
+    "2025-08-25 quiz The Chromosomal Basis of | 2. Chapter 12 and 13 SmartBook Quiz @11:59PM",
+    "2025-08-25 quiz 2. Chapter 14 SmartBook Quiz | @11:59PM",
+    "2025-08-25 quiz 2. Chapter 15 Smartbook Quiz | @11:59PM",
+    "2025-10-06 exam October 6-17 | Midterm grading period"
+   ]
+  }
+ ]
+}

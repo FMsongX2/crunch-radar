@@ -1,0 +1,132 @@
+{
+ "summary": {
+  "set": "holdout",
+  "docs": 6,
+  "gold": 131,
+  "predicted": 141,
+  "recall_exact": 0.611,
+  "precision_exact": 0.567,
+  "f1_exact": 0.588,
+  "recall_within3days": 0.832
+ },
+ "rows": [
+  {
+   "id": "s02",
+   "gold": 6,
+   "pred": 7,
+   "exact": 6,
+   "within3days": 0,
+   "missed": [],
+   "extra": [
+    "2025-12-09 exam 30 | Tu | 9-Dec | Final Exam (8:00 – 10:00 am)"
+   ]
+  },
+  {
+   "id": "s05",
+   "gold": 12,
+   "pred": 12,
+   "exact": 10,
+   "within3days": 0,
+   "missed": [
+    "2025-09-29 Exam1",
+    "2025-11-24 Exam2"
+   ],
+   "extra": [
+    "2025-08-25 exam 1 hour and 20 minutes to complete the exam at one sitting within this certain",
+    "2025-08-25 exam students have 2 hours to complete the exam at one sitting within this certain"
+   ]
+  },
+  {
+   "id": "s06",
+   "gold": 41,
+   "pred": 42,
+   "exact": 29,
+   "within3days": 3,
+   "missed": [
+    "2025-09-10 Energy Transitions lab",
+    "2025-09-17 Air Quality Story Map lab",
+    "2025-09-24 Exploring Plate Boundaries lab",
+    "2025-10-01 Hurricanes as Heat Engines lab",
+    "2025-10-08 World Population lab",
+    "2025-10-29 Ecoregions of Texas lab",
+    "2025-11-05 Tropical Deforestation lab",
+    "2025-11-12 GMO lab",
+    "2025-12-04 Switch Energy Documentary lab"
+   ],
+   "extra": [
+    "2025-08-25 exam available now on D2L. The test comprises multiple choice and true-false",
+    "2025-09-02 assignment Readings Assignment (RA) 1 | Quiz due 9/2",
+    "2025-10-23 assignment Extra credit discussion Hurricane | Xcred discussion due",
+    "2025-11-26 quiz Week 13 | Read chapter 14 and View | Quiz due 11/26",
+    "2025-11-25 quiz Week 14 | Thanksgiving Holiday week | Quiz due 11/25",
+    "2025-11-28 assignment 11/24 to 11/28 | No new assignments (assignments | Discussion due",
+    "2025-12-09 assignment Extra credit discussion is available | Test 2 due 12/9",
+    "2025-12-09 assignment (optional) | Xcred discussion",
+    "2025-12-09 assignment 12/8 to 12/12 | Submit extra credit discussion | Xcred discussion",
+    "2025-08-29 assignment Week 1 | No laboratory assignment week"
+   ]
+  },
+  {
+   "id": "s10",
+   "gold": 19,
+   "pred": 22,
+   "exact": 0,
+   "within3days": 19,
+   "missed": [],
+   "extra": [
+    "2026-01-16 assignment Lecture 1: | MATLAB, variables, functions, fprintf, Assignment 1",
+    "2026-01-23 assignment Lecture 2: | Vectors, Plots & Graphs, Debug, Assignment 2",
+    "2026-01-12 assignment No class. All late and extra credit homework assignments are due today."
+   ]
+  },
+  {
+   "id": "s14",
+   "gold": 22,
+   "pred": 32,
+   "exact": 17,
+   "within3days": 1,
+   "missed": [
+    "2025-08-28 Proof of SONA Registration",
+    "2025-09-11 Getting to Know You Discussion",
+    "2025-12-08 Research participation hours",
+    "2025-12-11 Final Exam"
+   ],
+   "extra": [
+    "2025-08-18 assignment 2) | Half of your research credit participation or 2 credit hours of your 4 hour",
+    "2025-08-22 quiz Objectives, Assignments, REVEL Chapter Quizzes,",
+    "2025-09-23 quiz 6 | 9/23 | [REVEL Chapter 5 Quiz & Video Quiz: Operant Conditioning:",
+    "2025-09-25 exam ^^FIRST EXAM TODAY(9/25) (Chapters 1-5)^^",
+    "2025-09-30 quiz 7 | 9/30 | [REVEL Chapter 6 Quiz & Video Quiz: Memory: Reasons for",
+    "2025-10-03 project **Essay on Ethical Concerns in Psychological",
+    "2025-10-07 quiz 8 | 10/7 | [REVEL Chapter 7 Quiz & Video Quiz: Confirmation Bias,",
+    "2025-10-28 exam 11 | 10/28 | ^^ SECOND EXAM TODAY (10/28)(Chapters 6-9)^^",
+    "2025-11-04 quiz 12 | 11/4 | [REVEL Chapter 11 Quiz & Video Quiz: Psychology and",
+    "2025-11-11 assignment Week Dat e | Topics, Readings, Assignment s, Deadlines",
+    "2025-11-18 quiz 14 | 11/18 [REVEL Chapter 12 Quiz & Video Quiz: Social Psychology:",
+    "2025-11-25 quiz 15 | 11/25 [REVEL Chapter Quiz for Chapter 14 due Sunday,",
+    "2025-12-02 quiz 16 | 12/2 | [REVEL Chapter Quiz for Chapter 15 due Sunday,",
+    "2025-12-05 exam Exam"
+   ]
+  },
+  {
+   "id": "s15",
+   "gold": 31,
+   "pred": 26,
+   "exact": 18,
+   "within3days": 6,
+   "missed": [
+    "2025-08-31 Chapter 1 SmartBook Quiz",
+    "2025-09-07 Chapter 2 SmartBook Quiz",
+    "2025-10-12 Chapter 6 SmartBook Quiz",
+    "2025-11-02 Chapter 10 SmartBook Quiz",
+    "2025-11-16 Chapter 12 and 13 SmartBook Quiz",
+    "2025-11-30 Chapter 14 SmartBook Quiz",
+    "2025-12-07 Chapter 15 SmartBook Quiz"
+   ],
+   "extra": [
+    "2025-08-25 exam for the assessment. Students that cheat a second time on a lecture exam will be ",
+    "2025-10-10 exam October 6-17 | Midterm grading period"
+   ]
+  }
+ ]
+}

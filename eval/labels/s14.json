@@ -1,0 +1,162 @@
+{
+ "id": "s14",
+ "course": "PSYC 1",
+ "term_start": "2025-08-18",
+ "items": [
+  {
+   "due": [
+    "2025-08-28"
+   ],
+   "kind": "quiz",
+   "title": "Quiz on Syllabus"
+  },
+  {
+   "due": [
+    "2025-08-28"
+   ],
+   "kind": "assignment",
+   "title": "Proof of SONA Registration"
+  },
+  {
+   "due": [
+    "2025-08-31"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 1 Quiz"
+  },
+  {
+   "due": [
+    "2025-09-07"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 2 Quiz"
+  },
+  {
+   "due": [
+    "2025-09-11"
+   ],
+   "kind": "assignment",
+   "title": "Getting to Know You Discussion"
+  },
+  {
+   "due": [
+    "2025-09-14"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 4 Quiz"
+  },
+  {
+   "due": [
+    "2025-09-21"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 5 Quiz and Video Quiz"
+  },
+  {
+   "due": [
+    "2025-09-25"
+   ],
+   "kind": "exam",
+   "title": "First Exam"
+  },
+  {
+   "due": [
+    "2025-09-28"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 6 Quiz and Video Quiz"
+  },
+  {
+   "due": [
+    "2025-10-02"
+   ],
+   "kind": "assignment",
+   "title": "Online library tutorial"
+  },
+  {
+   "due": [
+    "2025-10-02"
+   ],
+   "kind": "project",
+   "title": "Essay on Ethical Concerns in Psychological Research"
+  },
+  {
+   "due": [
+    "2025-10-05"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 7 Quiz and Video Quiz"
+  },
+  {
+   "due": [
+    "2025-10-09",
+    "2025-11-13"
+   ],
+   "kind": "assignment",
+   "title": "Ask a Question"
+  },
+  {
+   "due": [
+    "2025-10-12"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 8 Quiz"
+  },
+  {
+   "due": [
+    "2025-10-19"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 9 Quiz"
+  },
+  {
+   "due": [
+    "2025-10-28"
+   ],
+   "kind": "exam",
+   "title": "Second Exam"
+  },
+  {
+   "due": [
+    "2025-11-02"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 11 Quiz and Video Quiz"
+  },
+  {
+   "due": [
+    "2025-11-16"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 12 Quiz and Video Quiz"
+  },
+  {
+   "due": [
+    "2025-11-23"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 14 Quiz"
+  },
+  {
+   "due": [
+    "2025-11-30"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 15 Quiz"
+  },
+  {
+   "due": [
+    "2025-12-08"
+   ],
+   "kind": "assignment",
+   "title": "Research participation hours"
+  },
+  {
+   "due": [
+    "2025-12-11"
+   ],
+   "kind": "exam",
+   "title": "Final Exam"
+  }
+ ]
+}

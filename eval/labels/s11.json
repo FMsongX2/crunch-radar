@@ -1,0 +1,161 @@
+{
+ "id": "s11",
+ "course": "ACCT 2302",
+ "term_start": "2026-01-19",
+ "items": [
+  {
+   "due": [
+    "2026-01-30"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 13 Homework"
+  },
+  {
+   "due": [
+    "2026-02-13"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 14 Homework"
+  },
+  {
+   "due": [
+    "2026-02-27"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 15 Homework"
+  },
+  {
+   "due": [
+    "2026-03-06"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 16 Homework"
+  },
+  {
+   "due": [
+    "2026-03-13"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 17 Homework"
+  },
+  {
+   "due": [
+    "2026-04-10"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 20 Homework"
+  },
+  {
+   "due": [
+    "2026-04-17"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 25 Homework"
+  },
+  {
+   "due": [
+    "2026-05-01"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 22 Homework"
+  },
+  {
+   "due": [
+    "2026-05-08"
+   ],
+   "kind": "assignment",
+   "title": "Chapter 23 Homework"
+  },
+  {
+   "due": [
+    "2026-01-26"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 13 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-02-02"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 14 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-02-18"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 15 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-03-02"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 16 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-03-09"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 17 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-03-30"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 20 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-04-13"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 25 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-04-24"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 22 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-05-01"
+   ],
+   "kind": "quiz",
+   "title": "Chapter 23 ASP Quiz"
+  },
+  {
+   "due": [
+    "2026-02-16"
+   ],
+   "kind": "exam",
+   "title": "Exam I"
+  },
+  {
+   "due": [
+    "2026-03-25"
+   ],
+   "kind": "exam",
+   "title": "Exam II"
+  },
+  {
+   "due": [
+    "2026-04-22"
+   ],
+   "kind": "exam",
+   "title": "Exam III"
+  },
+  {
+   "due": [
+    "2026-05-12"
+   ],
+   "kind": "exam",
+   "title": "Final Exam"
+  }
+ ]
+}

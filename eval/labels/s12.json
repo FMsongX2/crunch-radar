@@ -1,0 +1,112 @@
+{
+ "id": "s12",
+ "course": "Math 1060",
+ "term_start": "2026-01-05",
+ "items": [
+  {
+   "due": [
+    "2026-01-08"
+   ],
+   "kind": "quiz",
+   "title": "Syllabus Quiz"
+  },
+  {
+   "due": [
+    "2026-01-15"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 1"
+  },
+  {
+   "due": [
+    "2026-01-22"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 2"
+  },
+  {
+   "due": [
+    "2026-02-05"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 3"
+  },
+  {
+   "due": [
+    "2026-02-12"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 4"
+  },
+  {
+   "due": [
+    "2026-02-19"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 5"
+  },
+  {
+   "due": [
+    "2026-02-26"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 6"
+  },
+  {
+   "due": [
+    "2026-03-19"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 7"
+  },
+  {
+   "due": [
+    "2026-03-26"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 8"
+  },
+  {
+   "due": [
+    "2026-04-02"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 9"
+  },
+  {
+   "due": [
+    "2026-04-16"
+   ],
+   "kind": "quiz",
+   "title": "Quiz 10"
+  },
+  {
+   "due": [
+    "2026-01-29"
+   ],
+   "kind": "exam",
+   "title": "Exam 1"
+  },
+  {
+   "due": [
+    "2026-03-05"
+   ],
+   "kind": "exam",
+   "title": "Exam 2"
+  },
+  {
+   "due": [
+    "2026-04-09"
+   ],
+   "kind": "exam",
+   "title": "Exam 3"
+  },
+  {
+   "due": [
+    "2026-04-29"
+   ],
+   "kind": "exam",
+   "title": "Final Exam"
+  }
+ ]
+}

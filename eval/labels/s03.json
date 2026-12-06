@@ -1,0 +1,154 @@
+{
+ "id": "s03",
+ "course": "Math 2280",
+ "term_start": "2025-08-18",
+ "items": [
+  {
+   "due": [
+    "2025-08-22"
+   ],
+   "kind": "assignment",
+   "title": "HW 1"
+  },
+  {
+   "due": [
+    "2025-08-22"
+   ],
+   "kind": "assignment",
+   "title": "Discussion 1"
+  },
+  {
+   "due": [
+    "2025-08-29"
+   ],
+   "kind": "assignment",
+   "title": "HW 2"
+  },
+  {
+   "due": [
+    "2025-09-05"
+   ],
+   "kind": "assignment",
+   "title": "HW 3"
+  },
+  {
+   "due": [
+    "2025-09-12"
+   ],
+   "kind": "assignment",
+   "title": "HW 4"
+  },
+  {
+   "due": [
+    "2025-09-12"
+   ],
+   "kind": "assignment",
+   "title": "Discussion 2"
+  },
+  {
+   "due": [
+    "2025-09-19"
+   ],
+   "kind": "exam",
+   "title": "Midterm 1"
+  },
+  {
+   "due": [
+    "2025-09-26"
+   ],
+   "kind": "assignment",
+   "title": "HW 5"
+  },
+  {
+   "due": [
+    "2025-10-03"
+   ],
+   "kind": "assignment",
+   "title": "HW 6"
+  },
+  {
+   "due": [
+    "2025-10-17"
+   ],
+   "kind": "assignment",
+   "title": "HW 7"
+  },
+  {
+   "due": [
+    "2025-10-17"
+   ],
+   "kind": "assignment",
+   "title": "Discussion 3"
+  },
+  {
+   "due": [
+    "2025-10-24"
+   ],
+   "kind": "exam",
+   "title": "Midterm 2"
+  },
+  {
+   "due": [
+    "2025-10-31"
+   ],
+   "kind": "assignment",
+   "title": "HW 8"
+  },
+  {
+   "due": [
+    "2025-11-07"
+   ],
+   "kind": "assignment",
+   "title": "HW 9"
+  },
+  {
+   "due": [
+    "2025-11-14"
+   ],
+   "kind": "assignment",
+   "title": "HW 10"
+  },
+  {
+   "due": [
+    "2025-11-14"
+   ],
+   "kind": "assignment",
+   "title": "Discussion 4"
+  },
+  {
+   "due": [
+    "2025-11-21"
+   ],
+   "kind": "exam",
+   "title": "Midterm 3"
+  },
+  {
+   "due": [
+    "2025-12-03"
+   ],
+   "kind": "assignment",
+   "title": "HW 11"
+  },
+  {
+   "due": [
+    "2025-12-03"
+   ],
+   "kind": "assignment",
+   "title": "Discussion 5"
+  },
+  {
+   "due": [
+    "2025-12-11"
+   ],
+   "kind": "exam",
+   "title": "Final Exam"
+  },
+  {
+   "due": [
+    "2025-12-11"
+   ],
+   "kind": "assignment",
+   "title": "Participation worksheets"
+  }
+ ]
+}

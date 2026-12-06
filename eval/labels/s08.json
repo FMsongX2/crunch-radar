@@ -1,0 +1,28 @@
+{
+ "id": "s08",
+ "course": "MATH-UA 123",
+ "term_start": "2025-09-01",
+ "items": [
+  {
+   "due": [
+    "2025-10-15"
+   ],
+   "kind": "exam",
+   "title": "Midterm 1"
+  },
+  {
+   "due": [
+    "2025-11-17"
+   ],
+   "kind": "exam",
+   "title": "Midterm 2"
+  },
+  {
+   "due": [
+    "2025-12-15"
+   ],
+   "kind": "exam",
+   "title": "Final Exam"
+  }
+ ]
+}

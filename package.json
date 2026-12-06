@@ -1,0 +1,25 @@
+{
+  "name": "crunch-radar",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bunx --bun vite",
+    "build": "bun node_modules/typescript/bin/tsc --noEmit -p . && bunx --bun vite build",
+    "preview": "bunx --bun vite preview",
+    "test": "bunx --bun vitest run",
+    "eval:dev": "bun scripts/eval.ts eval/txt dev",
+    "eval:holdout": "bun scripts/eval.ts eval/txt holdout",
+    "eval:crunch": "bun scripts/crunch-eval.ts eval/txt"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "chrono-node": "^2.10.3",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
